@@ -27,6 +27,8 @@ export type GameMeta = {
   skill: Skill
   /** false: the page works (old links, room links) but the game has no card of its own. */
   listed?: false
+  /** A classic physical puzzle made digital (the Puzzles section lists these first). */
+  classic?: true
   /** Who plays: one person, several on one phone, or several online. Defaults to 1. */
   players?: 1 | 'same-phone-2' | 'same-phone-3' | 'online-2' | 'online-2-8'
 }
@@ -523,6 +525,39 @@ export const GAMES: GameMeta[] = [
     color: 'brass',
     sample: '21 moves',
     skill: 'puzzles',
+  },
+  {
+    slug: 'river-crossing',
+    title: 'River Crossing',
+    emoji: '⛵',
+    instructions: 'Get everyone across the river without breaking a rule. Tap people into the boat, then row. Fewer crossings is better.',
+    daily: true,
+    color: 'reed',
+    sample: '11 crossings',
+    skill: 'puzzles',
+    classic: true,
+  },
+  {
+    slug: 'water-jugs',
+    title: 'Water Jugs',
+    emoji: '🫗',
+    instructions: 'Measure out the exact amount using only the jugs, a tap and a drain. Fewer moves is better.',
+    daily: true,
+    color: 'tide',
+    sample: '6 moves',
+    skill: 'puzzles',
+    classic: true,
+  },
+  {
+    slug: 'twelve-coins',
+    title: 'Twelve Coins',
+    emoji: '🪙',
+    instructions: 'One coin is fake. Use the balance to find it, and whether it is heavier or lighter, in as few weighings as you can.',
+    daily: true,
+    color: 'gilt',
+    sample: '3 weighings',
+    skill: 'puzzles',
+    classic: true,
   },
 ]
 

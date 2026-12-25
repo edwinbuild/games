@@ -49,4 +49,7 @@ export const TAGLINES: Record<string, string> = {
   'quick-draw': 'Draw it, guess it. Two to eight friends take turns drawing a word against the clock.',
   'huarong-pass': 'The old Chinese sliding-block puzzle: free the big block through the gap. 40 levels, the famous 81-move classic, and a new tray every day.',
   'chinese-rings': 'A thousand-year-old ring puzzle: one simple rule, and nine rings take 341 moves. Learn the pattern, level by level.',
+  'river-crossing': 'The old river-crossing puzzles: wolf, goat and cabbage, explorers and bears, knights and squires, and a torch on a bridge at night. 26 levels and a new one every day.',
+  'water-jugs': "The classic measuring puzzle: fill, empty and pour glass jugs until one holds exactly the amount asked. 28 levels, Tartaglia's eight-pint share, and a new one each day.",
+  'twelve-coins': 'Find the fake coin with a balance scale in as few weighings as possible. The scale is fair but never lucky for you. 24 levels, the famous twelve coins, and a new set each day.',
 }

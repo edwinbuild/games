@@ -192,4 +192,19 @@ export const HOW_TO: Record<string, string[]> = {
     'That one rule makes a long chain: three rings take 5 moves, five take 21, nine take 341. Each level says the fewest moves; going back the way you came costs extra. Some levels ask you to put rings on, or to make a pattern, shown above the loop.',
     "Called the Baguenaudier in France and Cardano's rings in Italy, the puzzle is known in China as the Nine Linked Rings, and is said to be about a thousand years old. Its sequence of moves is the same one later used in computers as the Gray code.",
   ],
+  'river-crossing': [
+    "Everyone starts on the near bank. Tap someone to put them in the boat (tap again to take them out), then tap the boat or Row across. The boat only holds so many, and someone who can row must be aboard. Each level has its own rules, written above the river: who can't be left with whom, or that the bears may never outnumber the explorers on a bank where there are explorers. A crossing that would break a rule is shown going wrong, turned back, and not counted.",
+    'One crossing is one trip of the boat, either way. Each level says the fewest crossings possible, found by a computer trying every way the banks can be. On the bridge levels the torch lasts a set number of minutes and each walk takes as long as the slower walker, so the clock is a rule and crossings are still the score. Three stars means you matched the fewest without a hint.',
+    'River-crossing puzzles are among the oldest written puzzles. The wolf, goat and cabbage, a family sharing a small boat, and a version of the jealous couples all appear in a collection of problems for young people attributed to Alcuin of York, from about 800 AD. The explorers-and-bears kind (usually told with missionaries) became popular in the 1800s; the torch and the bridge is much newer, from the late 1900s.',
+  ],
+  'water-jugs': [
+    'Tap a jug to pick it up, then tap another jug to pour into it, the drain to empty it, or the tap to fill it. You can also tap the tap first and then a jug, or drag one jug onto another. A pour stops when the first jug is empty or the second is full, because the jugs have no markings in between. Some levels have no tap or drain: then you share out what is already there.',
+    'Every fill, empty or pour is one move. Each level shows the fewest moves possible, found by a computer trying every way the jugs can be filled. Three stars means you matched it without a hint.',
+    'Claude-Gaspard Bachet de Méziriac put a jug-measuring puzzle in his 1612 book of mathematical recreations, Problèmes plaisans et délectables. The best-known version, sharing eight pints into two equal halves with jugs of 8, 5 and 3, goes back further, to Niccolò Tartaglia in the 1500s.',
+  ],
+  'twelve-coins': [
+    'Tap coins to put them on a pan (tap a pan to choose which one; tap a coin on a pan to take it off), then press Weigh. Both pans need the same number of coins. Use the small chip under each coin to keep notes: maybe heavy, maybe light, or genuine. When you are sure, tap Name the fake and pick the coin and whether it is heavier or lighter.',
+    "Each weighing counts. The scale is never lucky for you: the fake isn't decided until it has to be, and each weighing tips whichever way leaves the most answers possible. So naming a coin while two or more answers still fit is always wrong, and that try starts again. Each level shows the fewest weighings that always work, proved by a computer trying every weighing; three stars means you matched it without a hint.",
+    'Puzzles about finding a false coin with a balance became famous in the 1940s, when the twelve-coin version, where the fake may be heavier or lighter and you have three weighings, went round among mathematicians and in puzzle columns. It has been a favourite ever since.',
+  ],
 }
