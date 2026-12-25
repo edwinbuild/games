@@ -51,4 +51,7 @@ export const TAGLINES: Record<string, string> = {
   'chinese-rings': 'A thousand-year-old ring puzzle: one simple rule, and nine rings take 341 moves. Learn the pattern, level by level.',
   'four-cubes': 'Four painted wooden cubes in one stack: turn them until each side shows every colour once. 28 levels and a new stack every day.',
   'twin-rings': 'Two brass rings of glass marbles that cross at two points: turn them to sort the colours back. 27 levels and new rings every day.',
+  'tangram': 'The seven-piece Chinese shape puzzle: make each silhouette from two big triangles, a medium and two small ones, a square and a parallelogram. 30 figures and a new one every day.',
+  'stomachion': "Archimedes' fourteen-piece puzzle: rebuild his square and make towers, ships, birds and fish from the same pieces. One of the oldest puzzles known.",
+  'four-pieces': 'The old four-piece T puzzle: a triangle, two trapezoids and a notched pentagon that make a T, a fir tree, a house, a boot and more. Harder than it looks.',
 }
