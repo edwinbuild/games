@@ -63,10 +63,11 @@ const useRoom = (ref: React.RefObject<HTMLElement | null>) => {
     const el = ref.current
     if (!el) return
     const measure = () => {
-      // On a computer the board and its keys should fit below the heading; on a phone it may take
-      // most of the screen (the page scrolls to it).
+      // The board should fit below the heading, so the figure and the tray are both on screen
+      // without scrolling (on a computer with room for its keys too); a short phone still gets a
+      // usable board and scrolls a little.
       const top = el.getBoundingClientRect().top + window.scrollY
-      const h = window.innerWidth >= 900 ? window.innerHeight - top - 150 : window.innerHeight - 150
+      const h = window.innerWidth >= 900 ? window.innerHeight - top - 150 : Math.max(440, window.innerHeight - top - 70)
       setRoom([Math.max(200, Math.min(el.clientWidth, 900) - 20), Math.max(280, h)])
     }
     measure()

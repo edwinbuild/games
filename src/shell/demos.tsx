@@ -998,6 +998,44 @@ function DieDemo() {
   )
 }
 
+/** Dissections (Tangram, Stomachion, Four Pieces): pieces slide into a silhouette and fill it. */
+function DissectDemo({ shape, pieces }: { shape: string; pieces: { d: string; from: [number, number]; turn?: number }[] }) {
+  const d = 4.6
+  return (
+    <Scene still={4}>
+      <svg className="demo-ds" viewBox="0 0 64 64" style={{ left: 74, top: 4 }} aria-hidden="true">
+        <path className="demo-ds-shape" d={shape} />
+      </svg>
+      {pieces.map((p, i) => (
+        <A key={i} d={d} className="demo-ds-piece" style={{ left: 74, top: 4 }} ease="cubic-bezier(.3,.8,.4,1)"
+          k={`0%,${6 + i * 14}%{transform:translate(${p.from[0]}px,${p.from[1]}px) rotate(${p.turn ?? 0}deg);opacity:0}${10 + i * 14}%{opacity:1}${20 + i * 14}%,92%{transform:translate(0,0) rotate(0);opacity:1}100%{opacity:0}`}>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d={p.d} /></svg>
+        </A>
+      ))}
+    </Scene>
+  )
+}
+const TangramDemo = () => (
+  <DissectDemo shape="M0 64 L32 32 L64 64 Z M16 32 L32 16 L48 32 L32 48 Z" pieces={[
+    { d: 'M0 64 L32 32 L32 64 Z', from: [-40, 0], turn: -45 },
+    { d: 'M32 64 L32 32 L64 64 Z', from: [-50, -20], turn: 90 },
+    { d: 'M16 32 L32 16 L48 32 L32 48 Z', from: [-44, -14], turn: 45 },
+  ]} />
+)
+const StomachionDemo = () => (
+  <DissectDemo shape="M4 4 H60 V60 H4 Z" pieces={[
+    { d: 'M4 4 H60 L4 60 Z', from: [-44, 8], turn: 90 },
+    { d: 'M60 4 V60 H4 Z', from: [-50, -6], turn: -90 },
+  ]} />
+)
+const FourPiecesDemo = () => (
+  <DissectDemo shape="M4 6 H60 V22 H40 V60 H24 V22 H4 Z" pieces={[
+    { d: 'M4 6 H32 L24 22 H4 Z', from: [-40, 10], turn: 90 },
+    { d: 'M32 6 H60 V22 H40 Z', from: [-48, 0], turn: -90 },
+    { d: 'M24 22 H40 V60 H24 Z', from: [-44, -10], turn: 180 },
+  ]} />
+)
+
 export const DEMOS: Record<string, () => ReactNode> = {
   'blind-timer': BlindTimerDemo,
   'reaction-chain': ReactionChainDemo,
@@ -1051,6 +1089,9 @@ export const DEMOS: Record<string, () => ReactNode> = {
   'pentomino-box': PentominoDemo,
   'peg-solitaire': PegDemo,
   'rolling-die': DieDemo,
+  'tangram': TangramDemo,
+  'stomachion': StomachionDemo,
+  'four-pieces': FourPiecesDemo,
   'sum-path': SumPathDemo,
   'dots-and-boxes': DotsDemo,
   'higher-lower': HigherLowerDemo,

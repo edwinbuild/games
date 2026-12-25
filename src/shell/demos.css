@@ -248,3 +248,8 @@
 .demo-rd-floor { position: absolute; left: 56px; right: 4px; top: 54px; height: 3px; background: var(--line); border-radius: 2px; }
 .demo-rd-goal { position: absolute; left: 116px; top: 36px; width: 18px; height: 18px; border: 2px dashed var(--line); border-radius: 4px; box-sizing: border-box; display: grid; place-items: center; font: 800 9px/1 var(--font-body); color: var(--line); }
 .demo-rd-die { position: absolute; left: 62px; top: 36px; width: 18px; height: 18px; background: var(--paper); border: 2px solid var(--line); border-radius: 4px; box-sizing: border-box; transform-origin: 100% 100%; }
+/* Dissections: a silhouette fills with pieces. */
+.demo-ds, .demo-ds-piece { position: absolute; width: 64px; height: 64px; }
+.demo-ds-piece > svg { width: 64px; height: 64px; display: block; }
+.demo-ds-shape { fill: var(--line); opacity: .28; }
+.demo-ds-piece path { fill: var(--paper); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }

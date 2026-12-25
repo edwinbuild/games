@@ -2,6 +2,7 @@
 // corner and on the About page); package.json carries the same number. Plain Node reads this file
 // too (scripts/pages.ts), so keep it free of imports.
 export const VERSIONS: { v: string; date: string; notes: string }[] = [
+  { v: '1.12.0', date: '2026-12-25', notes: 'The last three classic puzzles: Tangram, Stomachion (Archimedes’ 14 pieces) and Four Pieces (the T puzzle). All fifteen classic puzzles are in, each with a card demo.' },
   { v: '1.11.0', date: '2026-12-25', notes: 'Eight more classic puzzles: Peg Solitaire, River Crossing, Water Jugs, Twelve Coins, Pentomino Box, Rolling Die, Matchsticks and Secret Box, each with levels, stars and a daily puzzle.' },
   { v: '1.10.0', date: '2026-12-25', notes: 'Two more classic puzzles: Four Cubes (turn four painted cubes so every side of the stack shows each colour once) and Twin Rings (two crossing rings of marbles to sort). The Puzzles page lists the classics first.' },
   { v: '1.9.0', date: '2026-12-25', notes: 'A Puzzles section (the Logic games join it) with levels, stars and a daily puzzle each. First two classic puzzles: Huarong Pass, the old Chinese sliding-block puzzle (40 levels and the 81-move classic), and Chinese Rings (one rule, 341 moves for nine rings).' },
