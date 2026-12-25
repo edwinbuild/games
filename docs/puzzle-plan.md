@@ -1,6 +1,6 @@
 # Puzzle Cabinet plan
 
-Written 2026-12-25, revised the same day after Edwin's steer ("like Klotski: rare puzzles that are hard to find, made digital"). Status: proposal, nothing built yet.
+Written 2026-12-25, revised the same day after Edwin's steer ("like Klotski: rare puzzles that are hard to find, made digital"). Status: **all fifteen built and live** (v1.9.0–v1.12.0); see docs/overnight-log.md.
 
 ## The idea
 
