@@ -138,11 +138,17 @@ export const movesAt = (b: Box, pos: number[]) => {
  * It must also have false trails: more than one way to start (past the smallest boxes), and many
  * positions that lead nowhere.
  */
+/** A seeded shuffle (Fisher–Yates): the same order in every browser, unlike sorting with a random comparison. */
+function shuffle<T>(xs: T[], r: () => number): T[] {
+  for (let i = xs.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [xs[i], xs[j]] = [xs[j], xs[i]] }
+  return xs
+}
+
 export function makeBox(r: () => number, target: number, budget = 4000): Box {
   const int = (n: number) => Math.floor(r() * n)
   for (;;) {
     const extra = target <= 2 ? 1 : target <= 6 ? 2 + int(2) : target <= 12 ? 3 + int(2) : target <= 20 ? 4 + int(2) : 5 + int(2)
-    const order = [1, 2, 3, 4, 5, 6].sort(() => r() - 0.5)
+    const order = shuffle([1, 2, 3, 4, 5, 6], r)
     const active = [LID, ...order.slice(0, extra)]
     const max = Array(N).fill(0), start = Array(N).fill(0)
     for (const p of active) {

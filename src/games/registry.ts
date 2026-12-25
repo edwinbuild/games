@@ -559,6 +559,7 @@ export const GAMES: GameMeta[] = [
     color: 'ember',
     sample: '1m 20s',
     skill: 'puzzles',
+    classic: true,
   },
   {
     slug: 'secret-box',
@@ -569,6 +570,7 @@ export const GAMES: GameMeta[] = [
     color: 'cedar',
     sample: '12 moves',
     skill: 'puzzles',
+    classic: true,
   },
 ]
 

@@ -22,7 +22,11 @@ async function play(page, { checks = false } = {}) {
   async function slide([p, dir]) {
     await panel(p).focus()
     if ((await panel(p).getAttribute('aria-pressed')) !== 'true') await page.keyboard.press('Enter')
+    await page.locator(`.sb-panel[data-panel="${p}"][aria-pressed="true"]`).waitFor()
+    const before = await stage.getAttribute('data-pos')
     await page.locator(`.sb-arrow[data-dir="${dir}"]`).click()
+    // Wait for the slide to land before the next one (a quick next pick could reach the old arrows).
+    await page.waitForFunction(([b]) => document.querySelector('.sb-stage')?.getAttribute('data-pos') !== b, [before])
   }
   for (let s = 0; s < way.length; s++) {
     if (s === 0 && checks) {
