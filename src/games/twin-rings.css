@@ -1,0 +1,41 @@
+/* Twin Rings: two brass tracks set in a wooden board, glass marbles in the grooves. */
+.tr-wrap { width: min(100%, 520px); margin-inline: auto; }
+@media (min-width: 1000px) { .tr-wrap { width: min(100%, 640px, calc((100dvh - 330px) * 1.45)); min-width: 360px; } }
+.tr-svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; filter: drop-shadow(0 4px 0 var(--drop)); }
+.tr-board { fill: var(--pz-wood-2); stroke: var(--pz-wood-edge); stroke-width: 3; }
+.tr-rim { fill: none; stroke: var(--pz-brass-2); }
+.tr-groove { fill: none; stroke: var(--pz-tray-2); }
+.tr-track.is-tip .tr-rim { animation: tr-glow 900ms ease-in-out infinite; }
+/* The pattern: a coloured ring round every slot, with its colour's mark. */
+.tr-goal circle { fill: none; stroke-width: 4; opacity: .9; }
+.tr-goal use { opacity: 0; transition: opacity 200ms; transform: scale(var(--tr-k)); }
+.tr-t0 { stroke: #e8604a; fill: #e8604a; }
+.tr-t1 { stroke: #5b97ea; fill: #5b97ea; }
+.tr-t2 { stroke: #f4cf4a; fill: #f4cf4a; }
+.tr-t3 { stroke: #45b874; fill: #45b874; }
+.tr-t1 circle { stroke-dasharray: 9 4; }
+.tr-t2 circle { stroke-dasharray: 2.5 3.5; stroke-linecap: round; }
+.tr-t3 circle { stroke-dasharray: 10 3 2 3; }
+.tr-goal circle { stroke: inherit; }
+.tr-shine { fill: #fff; opacity: .35; pointer-events: none; }
+.tr-mark { fill: #fff8ea; opacity: .92; }
+.tr-m2 { fill: #3b2a00; }
+.tr-ball { transition: opacity 200ms; }
+.tr-ball.is-home circle { stroke: #fff8ea; stroke-width: 1.5; }
+.tr-wrap.is-peek .tr-balls, .tr-wrap.is-peek .tr-svg > g:not([class]) { opacity: .12; }
+.tr-wrap.is-peek .tr-goal use { opacity: 1; }
+.tr-wrap.is-peek .tr-goal circle { fill: currentColor; fill-opacity: .0; }
+.tr-wrap.is-won .tr-ball circle { stroke: #fff; stroke-width: 2.5; }
+.tr-focus { fill: none; stroke: transparent; pointer-events: none; outline: none; }
+.tr-focus:focus-visible { stroke: color-mix(in srgb, var(--focus) 35%, transparent); }
+.tr-keys { display: flex; justify-content: space-between; gap: var(--space-2); width: min(100%, 520px); margin: var(--space-2) auto 0; }
+.tr-pair { display: flex; align-items: center; gap: 6px; }
+.tr-key { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--pz-brass-2); background: var(--pz-brass); color: var(--pz-on-wood); font: 800 24px/1 var(--font-body); cursor: pointer; box-shadow: 0 3px 0 var(--drop); }
+.tr-key:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--drop); }
+.tr-key:focus-visible, .tr-peek:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tr-key.is-tip { background: #fff3c4; outline: 3px solid var(--ink); outline-offset: 2px; animation: tr-key 900ms ease-in-out infinite; }
+.tr-peek { min-height: 44px; padding: 0 12px; border: 2px solid var(--edge); border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 14px/1 var(--font-body); cursor: pointer; }
+.tr-peek[aria-pressed="true"] { background: var(--surface-sunken); }
+@keyframes tr-glow { 50% { stroke: #fff3c4; } }
+@keyframes tr-key { 50% { outline-width: 5px; outline-offset: 4px; } }
+@media (prefers-reduced-motion: reduce) { .tr-track.is-tip .tr-rim, .tr-key.is-tip { animation: none; } .tr-key.is-tip { outline: 4px solid var(--ink); outline-offset: 2px; } .tr-goal use, .tr-ball { transition: none; } }

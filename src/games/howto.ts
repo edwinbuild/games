@@ -192,4 +192,14 @@ export const HOW_TO: Record<string, string[]> = {
     'That one rule makes a long chain: three rings take 5 moves, five take 21, nine take 341. Each level says the fewest moves; going back the way you came costs extra. Some levels ask you to put rings on, or to make a pattern, shown above the loop.',
     "Called the Baguenaudier in France and Cardano's rings in Italy, the puzzle is known in China as the Nine Linked Rings, and is said to be about a thousand years old. Its sequence of moves is the same one later used in computers as the Gray code.",
   ],
+  'four-cubes': [
+    "The cubes stand in a column, every face painted one of four colours, and each colour has its own mark (circle, square, triangle, diamond). Turn the cubes until each of the stack's four long sides shows every colour once. Drag across a cube to roll it a quarter-turn that way, or pick a cube and use the turn, tip and lean keys. Turning the whole stack to look round the back is free, and the strip beside it shows all four sides flat.",
+    "Each quarter-turn of one cube counts as one turn; turning the stack to look doesn't count. Every stack has just one answer (the same answer turned round or stood on its head counts once), and the target is the fewest turns from where the cubes start to it, found by a computer trying every way. Three stars means you matched it without a hint. The first levels have two cubes and two colours, then three, then four.",
+    'Puzzles of four coloured cubes to be stacked so that every side shows every colour were sold in the first half of the 1900s, under names such as the Great Tantalizer, and a plastic version became a best-seller in the late 1960s. Mathematicians like it because the hard part, which faces go round the sides, can be worked out on paper with a small diagram of the colours instead of by trial and error.',
+  ],
+  'twin-rings': [
+    'Two brass rings of glass marbles cross at two points, so the marbles there belong to both rings. Turn a ring one slot at a time: drag round it, press the arrow keys beside it, or tab to a ring and use the arrow keys on your keyboard. Every colour has its own mark as well. Put each marble on the faint colour behind its slot.',
+    'One step is one ring turned by one slot. Each puzzle was mixed up with a number of random steps, and a computer searching from both ends at once finds the true fewest steps back, which is the target shown. Three stars means you matched it without a hint. Early levels have small rings and two colours; later ones have three and four colours on bigger rings.',
+    'Puzzles with two crossing rings of balls go back to at least the 1890s, when the first ones were patented in the United States, and the idea has been made again in many forms since. This frame and its patterns are our own.',
+  ],
 }

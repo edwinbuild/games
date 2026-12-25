@@ -49,4 +49,6 @@ export const TAGLINES: Record<string, string> = {
   'quick-draw': 'Draw it, guess it. Two to eight friends take turns drawing a word against the clock.',
   'huarong-pass': 'The old Chinese sliding-block puzzle: free the big block through the gap. 40 levels, the famous 81-move classic, and a new tray every day.',
   'chinese-rings': 'A thousand-year-old ring puzzle: one simple rule, and nine rings take 341 moves. Learn the pattern, level by level.',
+  'four-cubes': 'Four painted wooden cubes in one stack: turn them until each side shows every colour once. 28 levels and a new stack every day.',
+  'twin-rings': 'Two brass rings of glass marbles that cross at two points: turn them to sort the colours back. 27 levels and new rings every day.',
 }
