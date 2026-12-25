@@ -1,71 +1,66 @@
-# Puzzle section plan
+# Puzzle Cabinet plan
 
-Written 2026-12-25. Status: proposal, nothing built yet.
+Written 2026-12-25, revised the same day after Edwin's steer ("like Klotski: rare puzzles that are hard to find, made digital"). Status: proposal, nothing built yet.
 
-## What the section is
+## The idea
 
-The site already has 12 "Logic" games: Flip Grid, Pipe Turn, Light Path, Untangle Lights, Garden Path, Rule Stack, Tidy Up, Domino Drop, Sum Path, Tilt and others. They are all one-puzzle-a-day games. What people expect from a puzzle section is different: **lots of levels in a row that get harder, stars, and a "Next level" button**. Each game in the section should offer that, alongside the daily.
+A section of **classic physical puzzles** (wooden sliding blocks, ring puzzles, peg boards, dissection sets, puzzle boxes), each made into a good digital version. Many of these are centuries old and loved, but online they exist only as clunky old Flash-style pages or not at all. Ours should feel like the real object: wood and brass, pieces that slide and click, sound and a light buzz on each move. Each puzzle comes with a short card telling its story ("Known in China as Huarong Dao, sold in Europe from about 1900…").
 
-Each game in the section has up to three ways to play:
+Every puzzle here is traditional and in the public domain. We use the traditional names, or our own where a modern product owns a name. For example, Klotski was the name of a 1990s Windows game, so ours uses the old Chinese name, **Huarong Pass**.
 
-| Mode | What it is | Score |
-|---|---|---|
-| **Daily** | One puzzle a day, the same for everyone. Easy on Monday, hardest on Sunday. | Moves or time, on the daily board (as now) |
-| **Levels** | A numbered pack, 60 levels at launch, getting harder. Locked until you finish the one before (with 3 skips). | 1–3 stars per level (par moves or no hints) |
-| **Endless** | Only for games that suit it (Block Clear, Tube Sort). | High score |
+## How each puzzle works
 
-**Recommendation:** rename the "Logic" category to **Puzzles** and move the 12 games into it, rather than having two categories that look alike. Over time, add level packs to the best existing ones (Tilt, Pipe Turn, Flip Grid and Garden Path already generate puzzles from a seed, so they're cheap to extend).
+| Part | What it is |
+|---|---|
+| **The classic** | The famous original layout, exactly as sold (Huarong Pass's "Forget-me-not" start, the English 33-hole peg board, 9 Chinese rings). Its known best solution is the target: "the best is 81 moves". |
+| **Levels** | 30–60 variants that get harder, from historic layouts and ones we generate. A computer search checks every one: it can be solved, and the fewest moves is known. |
+| **Daily** | One puzzle a day, the same for everyone, on the daily board (moves, then time). |
+| **Stars** | 3 stars for the best possible moves, 2 for close, 1 for solved. |
+| **Help** | Undo, restart, and a hint that shows the next move of a best solution from where you are now (the solver works from any position). |
 
-## Shared puzzle kit (build once, every puzzle uses it)
-
-- **Level screen:** a grid of numbered levels with stars, a progress bar, and "Continue" that jumps to the next unfinished level. Progress saves on the device and syncs to the account the way stats already do.
-- **In a level:** Undo, Restart, Hint (the existing hint button), a move counter, and a star target ("par 14"). When you finish: stars, then **Next level** straight away, with no result page between levels. The result ticket only appears for the daily.
-- **Drag and drop:** pick up, snap to the grid, and turn with a tap or a two-finger twist. Ghost preview of where a piece will land, and pieces bounce back if they don't fit. Works with the mouse and the keyboard too. The block puzzles all use this.
-- **Generator + solver for every puzzle**, checked by tests. Every level and daily must be solvable. Logic grids must have exactly one answer. Par comes from the solver, not a guess. Levels are generated once and saved, so level 17 is the same for everyone forever.
-- **Difficulty curve:** each generator takes a difficulty from 0 to 1 (grid size, piece count, solver depth). Levels 1–10 teach one idea at a time, and later levels mix them.
-- **Puzzles page** `/puzzles/`: today's daily for each puzzle with a tick when done, "Continue where you left off", and total stars.
+Shared kit, built once: the level picker with stars, saved progress (synced to the account like stats), the solver framework (a search over positions for the sliding and moving puzzles, a fit checker for the dissections), drag with snapping and turning, the story card, the wood-and-brass look, and click/clack sounds.
 
 ## The puzzles
 
-### Wave 1: block and placing puzzles (what you asked for)
+### Wave 1: sliding and moving (exact solvers, so par is always right)
 
-1. **Block Clear** (Endless + Daily). An 8×8 grid and three pieces at a time. Place them to fill whole rows or columns, which then clear. You lose when none of the three fits. Combos for clearing two lines at once. The daily uses the same piece order for everyone, so the daily board is fair. *Why:* the most played casual puzzle genre on phones right now. *Effort: M.*
-2. **Fill the Shape** (Levels + Daily). An outline and a set of blocky pieces (shapes made of 3–5 squares). Drag and turn them to fill the outline exactly. Generated by cutting the outline into pieces, so it's always solvable; the solver counts how many answers there are, and harder levels have fewer. Late levels add pieces that can't turn. *Effort: M.*
-3. **Tube Sort** (Levels + Endless + Daily). Coloured layers in tubes. Pour the top colour onto the same colour or into an empty tube until each tube is one colour. Generated by mixing a solved state backwards; the solver finds par. Colours also carry symbols, so it works for colour-blind players. *Why:* hugely popular and easy to learn. *Effort: S.*
-4. **Slide Out** (Levels + Daily). Blocks on a 6×6 board slide along their own direction only. Get the gold block out through the gap. Generated by searching backwards from a solved board; the hardest levels need 30+ moves. Stars by moves against the shortest. *Effort: M.*
+1. **Huarong Pass** (the Klotski-type sliding block puzzle). Wooden blocks in a 4×5 tray: a big 2×2 block, upright and flat 1×2s, and small squares. Slide the big block out of the bottom gap. Includes the classic (81 moves at best) plus about 40 historic and generated layouts, from 10 to 100+ moves. Blocks are dragged in any direction and glide; a drag can go round a corner as one move. *Effort: M.*
+2. **Chinese Rings** (Baguenaudier, about 1,000 years old). Rings on a long loop of wire. A ring can only go on or off when the ring next to it is on and every ring beyond that is off. Take them all off. 3 rings take 5 moves; 9 rings take 341, and the pattern is the reward. Levels go from 3 to 9 rings, and the daily starts halfway. Almost nobody has made a good digital one. *Effort: S–M.*
+3. **Peg Solitaire** (France, 1600s). Jump a peg over its neighbour into a hole and take it away. Leave one peg, in the centre for full marks. Boards: English (33 holes), French (37), triangle (15), plus historic challenge positions (make a cross, finish on a set hole). *Effort: S–M.*
+4. **River Crossing** (riddles from the 700s on). A little river scene: wolf, goat and cabbage; three explorers and three bears (the old missionaries and cannibals); jealous couples; a family crossing a bridge by torchlight against the clock. Each level is a different set of rules about who can be left alone with whom. *Effort: M.*
 
-### Wave 2: daily logic grids (people come back for these every day)
+### Wave 2: dissections and packing (drag the pieces)
 
-5. **Pixel Reveal** (Levels + Daily). Picture logic: the numbers on each row and column say how many squares in a row are filled. Solve it and a little pixel picture appears (we draw our own icon set). Every picture is checked to have one answer that can be found by reasoning, without guessing. 5×5 early in the week, up to 15×15 at the weekend. *Effort: M.*
-6. **Crowns** (Daily + Levels). Place one crown in every row, every column and every coloured region, and no two crowns may touch, even at the corners. Generated with a uniqueness check. *Why:* this style of daily grid is very popular now; a quick 1–3 minute solve. *Effort: S–M.*
-7. **Nine Grid** (Daily + Levels). Number place: every row, column and box has each number once. 4×4 on Monday, 6×6 midweek, 9×9 at the weekend, so it's never too hard for a beginner. Pencil marks, highlighting of matching numbers, and mistakes shown only if you turn that on. *Effort: M.*
-8. **Bridges** (Daily + Levels). Islands with numbers. Join them with straight bridges (one or two between a pair, never crossing) so each island has as many bridges as its number and everything joins up. *Effort: M.*
+5. **Tangram** (China, about 1800). Seven pieces; fill a silhouette such as a cat, a boat or a running man. Pieces snap to 45° turns and a fine grid so it's precise on a phone. Historic silhouettes plus the famous paradoxes (two figures that look the same, but one has an extra foot). *Effort: L.*
+6. **Stomachion** (Archimedes, about 250 BC). 14 pieces that make a square, plus pictures to make: an elephant, a ship. The oldest known puzzle in the world, and very rare online. *Effort: M (shares Tangram's drag kit).*
+7. **Four Pieces** (the T puzzle and friends). Just 4 pieces, yet "make a T" famously stumps people. Then an arrow, a house and a chevron. Quick and great for a daily. *Effort: S.*
+8. **Pentomino Box** (1950s). The 12 five-square pieces; pack them into 6×10, 5×12 or 3×20 boxes, then shapes with holes. Thousands of answers to most boxes, so any answer counts and finding one is the challenge. *Effort: M.*
 
-### Wave 3: "make it work" contraptions (our own ideas, not in any other app)
+### Wave 3: the unusual ones
 
-9. **Gear Up** (Levels + Daily). A motor and a target wheel. Place gears from a small set on the pegs so the motor drives the target, and the target must turn the right way (an arrow shows which). Every gear flips the direction, so you have to count. Later levels add sizes (speed) and belts. Watching it all spin at the end is the reward. *Effort: M.*
-10. **Crate Push** (Levels). A warehouse: push crates onto the marks, you can't pull. Small rooms that are generated and checked so every level is solvable. Undo is essential. *Effort: L (good generators are hard).*
-11. **Seven Pieces** (Daily + Levels). Seven classic flat shapes (2 big triangles, a square, and so on). Fill a silhouette: a cat, a boat, a house. Snaps to 45° turns and a fine grid so it works on a phone. *Effort: L (fair silhouettes, drag precision).*
-12. **Ball Run** (Levels). Place ramps, bumpers and springs from a tray, press Go, and the ball rolls with real physics into the cup. Uses the physics from Stick Up and Domino Drop. *Effort: L.*
+9. **Rolling Die**. Roll a die over a board of numbered squares. It may only land on a square that matches its top face. Reach the goal with the 6 on top. The old rolling-cube mazes; the die really turns as it rolls (3D). *Effort: M.*
+10. **Four Cubes** (the 1900s colour-cube puzzle, our own name). Four cubes with coloured faces; turn and stack them so each of the four sides of the stack shows all four colours. Real 3D cubes you spin with your finger. *Effort: M.*
+11. **Twin Rings** (two rings of coloured balls that cross at two points). Turn either ring to sort the balls into their colours. Our own name for the old interlocking-rings type. *Effort: M.*
+12. **Matchsticks** (Victorian parlour puzzles). "Move 2 matches to make 3 squares", "fix the sum". Hand-made puzzles, perfect for a daily: one a day for a year needs a set of about 365. *Effort: S code, but the puzzles take time to write and check.*
+13. **Water Jugs** (1600s, Bachet). A 3 and a 5 litre jug, measure exactly 4; then three jugs, odd sizes, fewest pours. *Effort: S.*
+14. **Twelve Coins**. One fake coin among twelve, heavier or lighter; three weighings on a balance to find it and say which. A strategy puzzle with a real scale that tips. *Effort: S–M.*
+15. **Secret Box** (Japanese puzzle boxes, about 1890s). A wooden box whose panels slide in a hidden order: 4 moves, then 7, 12, 21… Find the order to open it and get a small prize inside. Each box is its own mechanism. *Effort: L (each box is hand-designed).*
 
-## Order and timing
+## Order
 
-| Step | What | Size |
-|---|---|---|
-| 0 | Puzzle kit, `/puzzles/` page, rename Logic to Puzzles | 1 release |
-| 1 | Wave 1: Block Clear, Tube Sort, Fill the Shape, Slide Out | 2 releases (2 games each) |
-| 2 | Wave 2: Crowns, Pixel Reveal, Nine Grid, Bridges | 2 releases |
-| 3 | Level packs for Tilt, Pipe Turn, Flip Grid and Garden Path | 1 release |
-| 4 | Wave 3: Gear Up, then Crate Push, Seven Pieces, Ball Run | one at a time |
+| Step | What |
+|---|---|
+| 0 | Shared kit and a new **Puzzles** category (merging Logic in), with the cabinet look |
+| 1 | Huarong Pass and Chinese Rings |
+| 2 | Peg Solitaire and River Crossing |
+| 3 | Four Pieces, Tangram and Stomachion (one drag kit for all three) |
+| 4 | Pentomino Box, Rolling Die, Water Jugs, Twelve Coins |
+| 5 | Four Cubes, Twin Rings, Matchsticks, Secret Box |
 
-Each release goes out the usual way: unit tests for the generator and solver (every level solvable, one answer, par right), an end-to-end test that plays a level and the daily, screenshots on phone and computer, dark mode, the speed budget (each game's own code under 25 KB), and a log entry.
-
-## Names and look
-
-All names, art and rules text are our own. We use the general puzzle types (block placing, sliding blocks, picture logic, number place) but no other app's name, pieces, levels or look.
+Each release: solver tests (every level solvable, par equals the true best), an end-to-end test that plays the classic and a level, phone and computer screenshots, dark mode, the speed budget (each puzzle's code under 25 KB) and a log entry.
 
 ## Decisions for Edwin
 
 1. **Merge Logic into Puzzles** (recommended), or keep both categories?
-2. **Levels mode:** 60 levels per puzzle at launch (recommended), or daily only like the current games?
-3. **Start with Wave 1** (block and placing puzzles, recommended), or swap in any game from the later waves?
+2. **Levels plus daily** for each puzzle (recommended), or daily only?
+3. **Start with Huarong Pass and Chinese Rings** (recommended), or a different pair from the list?
