@@ -203,3 +203,11 @@
 @keyframes demo-sl-trace { 0%, 8% { stroke-dashoffset: 100 } 80%, 94% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 100 } }
 @keyframes demo-sr-ink { 0%, 38% { stroke-dashoffset: 100 } 64%, 100% { stroke-dashoffset: 0 } }
 @keyframes demo-qd { 0% { stroke-dashoffset: 100 } 15%, 96% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 100 } }
+/* Huarong Pass: blocks in a small tray, the big one slides out through the bottom gap. */
+.demo-hr-tray { position: absolute; left: 81px; top: 3px; width: 46px; height: 57px; border: 2px solid var(--line); border-radius: 4px; box-sizing: border-box; }
+.demo-hr-gap { position: absolute; left: 94px; top: 57px; width: 20px; height: 4px; background: var(--paper); }
+.demo-hr-piece { position: absolute; border-radius: 3px; background: var(--paper); border: 1.5px solid var(--line); box-sizing: border-box; }
+.demo-hr-big { background: var(--line); }
+/* Chinese Rings: three rings on a wire drop off in order. */
+.demo-cr-wire { position: absolute; left: 50px; right: 4px; top: 22px; height: 3px; border-radius: 2px; background: var(--line); }
+.demo-cr-ring { position: absolute; width: 14px; height: 26px; margin-left: -7px; border: 3px solid var(--line); border-radius: 50%; box-sizing: border-box; background: transparent; }

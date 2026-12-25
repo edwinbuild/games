@@ -819,6 +819,46 @@ function DotsDemo() {
   )
 }
 
+/** Huarong Pass: a small block steps aside, then the big block slides down and out through the gap. */
+function HuarongDemo() {
+  const d = 4
+  const c = 11 // a square
+  const at = (x: number, y: number, w: number, h: number) => ({ left: 84 + x * c, top: 6 + y * c, width: w * c - 2, height: h * c - 2 })
+  return (
+    <Scene still={2.6}>
+      <span className="demo-hr-tray" />
+      <span className="demo-hr-gap" />
+      <span className="demo-hr-piece" style={at(0, 0, 1, 2)} />
+      <span className="demo-hr-piece" style={at(3, 0, 1, 2)} />
+      <span className="demo-hr-piece" style={at(0, 2, 1, 2)} />
+      <span className="demo-hr-piece" style={at(3, 2, 1, 2)} />
+      <A d={d} className="demo-hr-piece" style={at(1, 3, 1, 1)} k="0%,12%{transform:translate(0,0)}22%,100%{transform:translate(0,-11px)}" />
+      <A d={d} className="demo-hr-piece" style={at(2, 3, 1, 1)} k="0%,24%{transform:translate(0,0)}34%,100%{transform:translate(0,-11px)}" />
+      <A d={d} className="demo-hr-piece demo-hr-big" style={at(1, 0, 2, 2)} ease="cubic-bezier(.45,0,.6,1)" k="0%,36%{transform:translate(0,0);opacity:1}52%{transform:translate(0,22px);opacity:1}66%{transform:translate(0,22px);opacity:1}84%,100%{transform:translate(0,52px);opacity:0}" />
+      <A d={d} className="demo-small" style={{ left: 50, top: 50 }} k={show([[70, 100]])}>Out!</A>
+    </Scene>
+  )
+}
+
+/** Chinese Rings: three rings come off the loop in the five moves the rule allows. */
+function RingsDemo() {
+  const d = 5
+  // On (1) or off (0) for rings 1, 2, 3 after each move: 111 → 110 → 010 → 011 → 001 → 000 (written ring 3..1).
+  const seq = [[1, 1, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 0, 0], [0, 0, 0]]
+  const step = (i: number) => 8 + i * 15
+  return (
+    <Scene still={1}>
+      <span className="demo-cr-wire" />
+      {[1, 2, 3].map((r) => {
+        let k = ''
+        seq.forEach((st, i) => { const y = st[r - 1] ? 0 : 20; k += `${i === 0 ? '0%,' : ''}${i === 0 ? step(0) : step(i) - 4}%{transform:translateY(${i === 0 ? 0 : seq[i - 1][r - 1] ? 0 : 20}px)}${step(i)}%{transform:translateY(${y}px)}` })
+        k += '92%{transform:translateY(20px)}100%{transform:translateY(0)}'
+        return <A key={r} d={d} className="demo-cr-ring" style={{ left: 116 - (r - 1) * 26, top: 10 }} k={k} />
+      })}
+    </Scene>
+  )
+}
+
 export const DEMOS: Record<string, () => ReactNode> = {
   'blind-timer': BlindTimerDemo,
   'reaction-chain': ReactionChainDemo,
@@ -860,6 +900,8 @@ export const DEMOS: Record<string, () => ReactNode> = {
   'eight-words': hiddenWordDemo(8),
   'stick-up': StickUpDemo,
   'tilt': TiltDemo,
+  'huarong-pass': HuarongDemo,
+  'chinese-rings': RingsDemo,
   'sum-path': SumPathDemo,
   'dots-and-boxes': DotsDemo,
   'higher-lower': HigherLowerDemo,
