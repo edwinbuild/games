@@ -81,7 +81,7 @@ function Card({ g, i, gs }: { g: GameMeta; i: number; gs: GameStats }) {
         status={st.text}
         done={st.done}
         transitionName={g.slug}
-        tag={[siteConfig().new.includes(g.slug) && 'New', playersLabel(g)].filter(Boolean).join(' · ') || undefined}
+        tag={[siteConfig().new.includes(g.slug) && 'New', g.classic && 'Classic', playersLabel(g)].filter(Boolean).join(' · ') || undefined}
         demo={<LazyDemo slug={g.slug} />}
         meta={gameLine(g.slug, gs, siteConfig().counters.plays) || undefined}
       />
@@ -163,7 +163,12 @@ function Home() {
           { id: 'any', title: 'Play any time', games: shown(GAMES.filter((g) => !g.daily && solo(g))) },
           { id: 'friends', title: 'Play with friends', games: shown(GAMES.filter((g) => !solo(g))) },
         ]
-      : [{ id: filter.kind, title: SKILLS.find((k) => k.id === filter.kind)!.label, games: order(shown(GAMES)), daily: filter.when === 'daily' }]
+      : filter.kind === 'puzzles'
+        ? [
+            { id: 'classic', title: 'Classic puzzles', games: order(shown(GAMES.filter((g) => g.classic))), daily: filter.when === 'daily' },
+            { id: 'puzzles', title: 'Daily brain teasers', games: order(shown(GAMES.filter((g) => !g.classic))), daily: filter.when === 'daily' },
+          ]
+        : [{ id: filter.kind, title: SKILLS.find((k) => k.id === filter.kind)!.label, games: order(shown(GAMES)), daily: filter.when === 'daily' }]
   const streaks = GAMES.map((g) => ({ g, s: getStats(g.slug).streak })).filter((x) => x.g.daily && x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3)
   const ring = <ProgressRing color="ticket" value={played.length} max={daily.length} label={`${played.length} of ${daily.length} daily games played today`} />
   const leftText = left === 0

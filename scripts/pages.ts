@@ -134,7 +134,7 @@ ${list}
 // the plain links are there for the first paint and for no-JavaScript readers.
 /** A category page: the home page filtered to one kind of game, with its own title and list. */
 function categoryPage(k: (typeof SKILLS)[number]) {
-  const games = LISTED.filter((g) => g.skill === k.id)
+  const games = LISTED.filter((g) => g.skill === k.id).sort((a, b) => Number(!!b.classic) - Number(!!a.classic))
   const list = games.map((g) => `        <li><a href="/${g.slug}/">${esc(g.title)}</a>: ${esc(TAGLINES[g.slug])}</li>`).join('\n')
   return page({
     title: `${skillHeading(k)} | ${SITE.name}`,

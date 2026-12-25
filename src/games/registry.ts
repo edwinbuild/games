@@ -27,6 +27,8 @@ export type GameMeta = {
   skill: Skill
   /** false: the page works (old links, room links) but the game has no card of its own. */
   listed?: false
+  /** A classic physical puzzle made digital (the Puzzles section lists these first). */
+  classic?: true
   /** Who plays: one person, several on one phone, or several online. Defaults to 1. */
   players?: 1 | 'same-phone-2' | 'same-phone-3' | 'online-2' | 'online-2-8'
 }
@@ -513,6 +515,7 @@ export const GAMES: GameMeta[] = [
     color: 'walnut',
     sample: '24 moves',
     skill: 'puzzles',
+    classic: true,
   },
   {
     slug: 'chinese-rings',
@@ -523,6 +526,7 @@ export const GAMES: GameMeta[] = [
     color: 'brass',
     sample: '21 moves',
     skill: 'puzzles',
+    classic: true,
   },
 ]
 
