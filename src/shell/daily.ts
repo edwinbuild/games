@@ -54,6 +54,26 @@ export function seededRandom(seed: string): () => number {
   }
 }
 
+/** A copy of `xs` in a random order (Fisher–Yates), the same in every browser for the same `r`. */
+export function shuffled<T>(xs: readonly T[], r: () => number): T[] {
+  const out = [...xs]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+// Daily puzzles used to shuffle by sorting with a random comparison. The result depends on the
+// browser, and in Chrome even on whether the code has been optimised yet, so players (or one
+// player, after a refresh) could get different puzzles. The days being played when that was fixed
+// keep the old way, so nobody's game was swapped on purpose. Safe to delete later.
+const OLD_SHUFFLE_DAYS = ['2026-12-25', '2026-12-26']
+export const usesOldShuffle = (seed: string) => OLD_SHUFFLE_DAYS.some((d) => seed.includes(d))
+/** The shuffle for a puzzle's seed: `shuffled`, except on the days above. */
+export const shuffleFor = (seed: string): typeof shuffled =>
+  usesOldShuffle(seed) ? (xs, r) => [...xs].sort(() => r() - 0.5) : shuffled
+
 /** Random generator for a game's puzzle on a given day. */
 export function dailyRandom(game: string, d = new Date()): () => number {
   return seededRandom(`${game}:${dateKey(d)}`)

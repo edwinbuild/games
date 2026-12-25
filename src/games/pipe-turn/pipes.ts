@@ -1,4 +1,4 @@
-import { seededRandom } from '../../shell/daily'
+import { seededRandom, shuffleFor } from '../../shell/daily'
 
 export const N = 6
 /** Openings as bits: north 1, east 2, south 4, west 8. */
@@ -46,6 +46,7 @@ export const solved = (pieces: number[], source: number, sink: number) => !!(pie
 export function boardFor(seed: string): Board {
   for (let attempt = 0; ; attempt++) {
     const r = seededRandom(`pipe-turn:${seed}:${attempt}`)
+    const shuffle = shuffleFor(seed)
     const source = Math.floor(r() * N) * N, sinkRow = Math.floor(r() * N), sink = sinkRow * N + N - 1
     // Random self-avoiding walk to the sink.
     const path = [source]
@@ -53,9 +54,8 @@ export function boardFor(seed: string): Board {
     const walk = (i: number): boolean => {
       if (i === sink) return true
       const r0 = Math.floor(i / N), c0 = i % N
-      const opts = DIRS.map(([, dr, dc]) => [r0 + dr, c0 + dc]).filter(([a, b]) => a >= 0 && a < N && b >= 0 && b < N).map(([a, b]) => a * N + b).filter((j) => !visited.has(j))
-      opts.sort(() => r() - 0.5)
-      for (const j of opts) {
+      const near = DIRS.map(([, dr, dc]) => [r0 + dr, c0 + dc]).filter(([a, b]) => a >= 0 && a < N && b >= 0 && b < N).map(([a, b]) => a * N + b).filter((j) => !visited.has(j))
+      for (const j of shuffle(near, r)) {
         visited.add(j); path.push(j)
         if (path.length < 18 && walk(j)) return true
         visited.delete(j); path.pop()

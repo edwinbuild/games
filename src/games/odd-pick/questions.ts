@@ -1,4 +1,4 @@
-import { dayNumber, seededRandom } from '../../shell/daily'
+import { dateKey, dayNumber, seededRandom, shuffled, shuffleFor, usesOldShuffle } from '../../shell/daily'
 
 export type Question = { prompt: string; options: string[] }
 
@@ -156,14 +156,14 @@ const POOLS: [string, string[]][] = [
 ]
 
 /** All 365 questions in their yearly order (a fixed shuffle), the same for everyone. */
-export const YEAR: Question[] = (() => {
+function yearOf(shuffle: typeof shuffled): Question[] {
   const r = seededRandom('odd-pick:questions:v1')
   const out: Question[] = WRITTEN.map(([prompt, options]) => ({ prompt, options }))
   const seen = new Set(out.map((q) => q.prompt + '|' + [...q.options].sort().join(',')))
   let p = 0
   while (out.length < 365) {
     const [prompt, pool] = POOLS[p++ % POOLS.length]
-    const pick = [...pool].sort(() => r() - 0.5).slice(0, 5)
+    const pick = shuffle(pool, r).slice(0, 5)
     const key = prompt + '|' + [...pick].sort().join(',')
     if (seen.has(key)) continue
     seen.add(key)
@@ -174,12 +174,14 @@ export const YEAR: Question[] = (() => {
     ;[out[i], out[j]] = [out[j], out[i]]
   }
   return out
-})()
+}
+export const YEAR: Question[] = yearOf(shuffled)
 
 /** The question for a day, and its number (used as the question id in the crowd table). */
 export function questionFor(d = new Date()): { id: number; q: Question } {
   const id = (((dayNumber(d) - 1) % 365) + 365) % 365
-  return { id, q: YEAR[id] }
+  const day = dateKey(d)
+  return { id, q: usesOldShuffle(day) ? yearOf(shuffleFor(day))[id] : YEAR[id] }
 }
 
 export const WRITTEN_COUNT = WRITTEN.length

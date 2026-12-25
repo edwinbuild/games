@@ -1,7 +1,7 @@
 // Rule Stack rules: colour a 4×4 grid so every rule so far holds. Each level adds a rule, which
 // may break your last answer. The day's twelve rules all hold for one hidden grid, so every
 // level can be cleared; there are usually many answers.
-import { seededRandom } from '../../shell/daily'
+import { seededRandom, shuffleFor } from '../../shell/daily'
 
 export const N = 4
 export const COLOURS = ['red', 'blue', 'green', 'yellow'] as const
@@ -63,7 +63,7 @@ export function rulesFor(seed: string, tryIndex = 0): { rules: Rule[]; hidden: G
     const byKind = new Map<string, Rule[]>()
     for (const rule of holds) { const k = rule.id.split('-')[0]; if (k !== 'full') byKind.set(k, [...(byKind.get(k) ?? []), rule]) }
     if (byKind.size < LEVELS - 1) continue
-    const kinds = [...byKind.keys()].sort(() => r() - 0.5).slice(0, LEVELS - 1)
+    const kinds = shuffleFor(seed)([...byKind.keys()], r).slice(0, LEVELS - 1)
     const picked = kinds.map((k) => { const list = byKind.get(k)!; return list[Math.floor(r() * list.length)] })
     // "Every square is coloured" comes first, so the rest are about a full grid.
     return { rules: [all.find((x) => x.id === 'full')!, ...picked], hidden }

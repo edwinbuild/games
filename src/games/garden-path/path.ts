@@ -1,7 +1,7 @@
 // Garden Path rules: draw one path from the gate (S) to the gate (E) through every square of
 // the garden exactly once, moving up, down, left or right. Stones say what the path does on
 // their square: ● it turns there, ○ it goes straight through. Each day has exactly one answer.
-import { parseDateKey, seededRandom } from '../../shell/daily'
+import { parseDateKey, seededRandom, shuffleFor } from '../../shell/daily'
 
 export type Cell = number // index y * w + x
 export type Stone = 'turn' | 'straight'
@@ -124,7 +124,7 @@ export function puzzleFor(seed: string): Puzzle {
     // Every inner square's true stone; then take stones away while the answer stays unique.
     const stones: Record<number, Stone> = {}
     for (let i = 1; i < solution.length - 1; i++) stones[solution[i]] = turnsAt(w, solution[i - 1], solution[i], solution[i + 1]) ? 'turn' : 'straight'
-    const order = Object.keys(stones).map(Number).sort(() => r() - 0.5)
+    const order = shuffleFor(seed)(Object.keys(stones).map(Number), r)
     for (const c of order) {
       const s = stones[c]
       delete stones[c]

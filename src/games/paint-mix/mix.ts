@@ -1,7 +1,7 @@
 // Paint Mix rules: paints mix like real paint (subtractively), so yellow and blue make green.
 // Each paint is a reflectance per channel (linear light, 0–1); a mix is the drop-weighted
 // geometric mean of the reflectances, a simple, well-behaved stand-in for pigment mixing.
-import { seededRandom } from '../../shell/daily'
+import { seededRandom, shuffled, shuffleFor } from '../../shell/daily'
 import { deltaE2000, rgbToLab } from '../color-recall/color'
 
 export type Rgb = [number, number, number] // sRGB 0–255
@@ -63,7 +63,7 @@ export function recipeFor(seed: string): Drops {
   const family = FAMILIES[Math.floor(r() * FAMILIES.length)]
   for (let attempt = 0; ; attempt++) {
     const d = empty()
-    const colours = [0, 1, 2].sort(() => r() - 0.5).slice(0, 1 + Math.floor(r() * 3))
+    const colours = shuffleFor(seed)([0, 1, 2], r).slice(0, 1 + Math.floor(r() * 3))
     for (const i of colours) d[i] = 1 + Math.floor(r() * 3)
     if (r() < 0.6) d[3] = 1 + Math.floor(r() * 3) // white
     else if (r() < 0.2) d[4] = 1 // a touch of black
@@ -90,9 +90,9 @@ export const SLACK = 10
 export type Tier = 'tint' | 'two' | 'two-white' | 'dark' | 'muted'
 export const TIERS: Tier[] = ['tint', 'two', 'two-white', 'dark', 'muted']
 
-function tierRecipe(tier: Tier, r: () => number): Drops {
+function tierRecipe(tier: Tier, r: () => number, shuffle: typeof shuffled): Drops {
   const d = empty()
-  const primaries = [0, 1, 2].sort(() => r() - 0.5)
+  const primaries = shuffle([0, 1, 2], r)
   const n = (lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1))
   if (tier === 'tint') { d[primaries[0]] = n(1, 2); d[3] = n(2, 4) }
   if (tier === 'two') { d[primaries[0]] = n(1, 4); d[primaries[1]] = n(1, 3) }
@@ -123,7 +123,7 @@ export function dayFor(seed: string, tryIndex = 0): { targets: Drops[]; budget: 
   const targets: Drops[] = []
   for (const tier of TIERS) {
     for (let attempt = 0; ; attempt++) {
-      const d = tierRecipe(tier, r)
+      const d = tierRecipe(tier, r, shuffleFor(seed))
       if (!okFor(tier, d)) continue
       const c = mixColor(d)!
       // Clearly different from the colours already chosen today.

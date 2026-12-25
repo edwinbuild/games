@@ -2,7 +2,7 @@
 // Each weight turns a beam by mass × distance (its torque); a beam is level when its torques cancel.
 // From Thursday to Sunday a second, smaller beam hangs from one of the top beam's pegs: it must
 // level itself, and all the weight on it pulls on the top beam at the peg it hangs from.
-import { parseDateKey, seededRandom } from '../../shell/daily'
+import { parseDateKey, seededRandom, shuffleFor } from '../../shell/daily'
 
 export const PEGS = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]
 export const LOW_PEGS = [-3, -2, -1, 1, 2, 3]
@@ -74,15 +74,16 @@ export const twoBeams = (seed: string) => { const d = parseDateKey(seed); return
 /** The day's beam(s): tipped by fixed weights and needing three or four of yours to level. */
 export function puzzleFor(seed: string): Puzzle {
   const r = seededRandom(`balance-beam:v2:${seed}`)
+  const shuffle = shuffleFor(seed)
   const two = twoBeams(seed)
   for (;;) {
     // Peg 2 or 3 either side: further out, the lower beam would hang off the edge of a phone screen.
     const hangAt = two ? (r() < 0.5 ? -1 : 1) * (2 + Math.floor(r() * 2)) : null
     const fixed: Weight[] = []
-    const topPegs = PEGS.filter((x) => x !== hangAt).sort(() => r() - 0.5).slice(0, 2 + Math.floor(r() * 2))
+    const topPegs = shuffle(PEGS.filter((x) => x !== hangAt), r).slice(0, 2 + Math.floor(r() * 2))
     for (const pos of topPegs) fixed.push({ beam: 'top', pos, mass: 1 + Math.floor(r() * 6) })
     if (two) {
-      const lowPegs = [...LOW_PEGS].sort(() => r() - 0.5).slice(0, 1 + Math.floor(r() * 2))
+      const lowPegs = shuffle(LOW_PEGS, r).slice(0, 1 + Math.floor(r() * 2))
       for (const pos of lowPegs) fixed.push({ beam: 'low', pos, mass: 1 + Math.floor(r() * 5) })
     }
     const t = torques(fixed, hangAt)

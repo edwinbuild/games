@@ -1,7 +1,7 @@
 // Untangle Lights rules: lights joined by wires. Drag the lights until no two wires cross.
 // Each day's graph is built from a layout with no crossings (so it can always be untangled),
 // then the lights are scrambled round a circle, which tangles almost every wire.
-import { parseDateKey, seededRandom } from '../../shell/daily'
+import { parseDateKey, seededRandom, shuffleFor } from '../../shell/daily'
 
 export type P = { x: number; y: number }
 export type Edge = [number, number]
@@ -64,7 +64,7 @@ export function graphFor(seed: string): Graph {
     // Every light needs at least two wires, or it's trivially placed.
     if (degree.some((d) => d < 2)) continue
     // Scramble: the lights in random order round a circle.
-    const order = Array.from({ length: n }, (_, i) => i).sort(() => r() - 0.5)
+    const order = shuffleFor(seed)(Array.from({ length: n }, (_, i) => i), r)
     const start: P[] = Array(n)
     order.forEach((light, k) => {
       const a = (k / n) * Math.PI * 2 - Math.PI / 2
