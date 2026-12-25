@@ -59,4 +59,7 @@ export const TAGLINES: Record<string, string> = {
   'pentomino-box': 'The twelve pentominoes as wooden pieces: fill the box with no gaps, from a 5×3 starter to the classic 6×10, and a new box every day.',
   'peg-solitaire': 'The old jumping-peg board game: clear the board to one last peg on the English cross, the French board and the triangle, with a new position every day.',
   'rolling-die': 'Tip a die across a wooden board, landing only where the numbers allow, and reach the goal with a six on top. 32 boards and a new one every day.',
+  'tangram': 'The seven-piece Chinese shape puzzle: make each silhouette from two big triangles, a medium and two small ones, a square and a parallelogram. 30 figures and a new one every day.',
+  'stomachion': "Archimedes' fourteen-piece puzzle: rebuild his square and make towers, ships, birds and fish from the same pieces. One of the oldest puzzles known.",
+  'four-pieces': 'The old four-piece T puzzle: a triangle, two trapezoids and a notched pentagon that make a T, a fir tree, a house, a boot and more. Harder than it looks.',
 }

@@ -242,4 +242,19 @@ export const HOW_TO: Record<string, string[]> = {
     'Reach the brass goal square with 6 on top (or the face the board asks for). Every roll counts as one move, and each board shows the fewest rolls possible, found by a computer trying every square and every way the die can face. Three stars means matching it without a hint; a hint shows the next roll of a shortest way from where you are.',
     'Puzzles about rolling a die or a cube across a grid of squares turned up in puzzle books and magazine columns during the 20th century. These boards are our own, made by computer and checked for the fewest rolls.',
   ],
+  'tangram': [
+    'Drag the pieces from the tray onto the dark shape on the felt. Tap a piece to turn it an eighth of a turn; the parallelogram can also be flipped over with the Flip key. Pieces snap gently corner to corner. Drag a piece off the felt to put it back. The figure is done when the pieces cover the whole shape and nothing else, in any arrangement that works.',
+    'Your time is the score for today’s figure: everyone gets the same one, easier early in the week and hardest at the weekend. In the levels, a figure solved without a hint earns three stars; a hint puts one piece in its place.',
+    'The tangram comes from China, where it was known as the seven-board of skill; the first books of its figures were printed there in the early 1800s. It reached Europe and America around 1817 and became a craze. The pieces are cut from one square, and thousands of figures have been published since.',
+  ],
+  'stomachion': [
+    'Drag the pieces from the tray onto the dark shape on the felt; they snap to a grid. Tap a piece to turn it a quarter turn, and use the Flip key to turn it over. Drag a piece off the felt to put it back. The figure is done when the pieces cover the whole shape and nothing else, in any arrangement that works. The first levels use only some of the pieces or fix most of them in place for you.',
+    'Your time is the score for today’s figure: everyone gets the same one, with fewer pieces to place early in the week and the hardest figures at the weekend. In the levels, a figure solved without a hint earns three stars; a hint puts one piece in its place.',
+    'The Stomachion is described in a fragment of a work by Archimedes, written about 250 BC, that survives in the Archimedes Palimpsest, a prayer book written over his text in the Middle Ages. That makes it one of the oldest known puzzles. The fourteen pieces cut from a square, every corner on a 12 by 12 grid, follow the usual modern reconstruction; in 2003 Bill Cutler found by computer 536 different ways to make the square from them.',
+  ],
+  'four-pieces': [
+    'Drag the four pieces from the tray onto the dark shape on the felt; they snap to a grid. Tap a piece to turn it a quarter turn, and use the Flip key to turn it over. Drag a piece off the felt to put it back. The shape is done when the pieces cover it exactly, in any arrangement that works. The notched pentagon is the awkward one: it rarely goes where you first try it.',
+    'Your time is the score for today’s shape: everyone gets the same one, simple shapes early in the week and the trickiest at the weekend. In the levels, a shape solved without a hint earns three stars; a hint puts one piece in its place.',
+    'T puzzles like this one were popular giveaways around 1900, printed with a firm’s name as an advertisement. They came in several versions; the pieces here are our own cut of a 6 by 8 T, with the same kind of notched pentagon that makes the classic one hard.',
+  ],
 }

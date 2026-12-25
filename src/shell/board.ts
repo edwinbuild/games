@@ -20,6 +20,9 @@ export const BOARD_GAMES = new Set([
   'pentomino-box',
   'peg-solitaire',
   'rolling-die',
+  'tangram',
+  'stomachion',
+  'four-pieces',
 ])
 
 export type Rank = { rank: number | null; total: number; better_than: number | null }
