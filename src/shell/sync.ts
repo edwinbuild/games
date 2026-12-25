@@ -1,9 +1,10 @@
-// Keeps a signed-in player's progress the same on every device: stats and today's tries for each
-// game are merged (best of both, never lost) with the copy in their account. Loaded only when
+// Keeps a signed-in player's progress the same on every device: stats, today's tries and puzzle
+// level stars for each game are merged (best of both, never lost) with the copy in their account. Loaded only when
 // signed in.
 import { rpc } from './api'
 import { streakEnding, type Stats } from './stats'
 import { load, save } from './storage'
+import { mergeProgress, type Progress } from './puzzle/levels'
 
 type Today = { date: string; value: unknown }
 
@@ -56,9 +57,23 @@ export function mergeToday(a: Today | null, b: Today | null): Today | null {
 function localKeys(): string[] {
   try {
     return Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!)
-      .filter((k) => /^qg:(stats|today):[a-z0-9-]+$/.test(k)).map((k) => k.slice(3))
+      .filter((k) => /^qg:(stats|today|levels):[a-z0-9-]+$/.test(k)).map((k) => k.slice(3))
   } catch {
     return []
+  }
+}
+
+/**
+ * Saves keys to the account. If the account's database doesn't take puzzle level stars yet (an
+ * older database refuses the whole batch), the rest is saved without them.
+ */
+async function putItems(items: Record<string, unknown>, keepalive = false): Promise<void> {
+  try {
+    await rpc('put_data', { p_items: items }, keepalive ? { keepalive: true } : undefined)
+  } catch (e) {
+    const rest = Object.fromEntries(Object.entries(items).filter(([k]) => !k.startsWith('levels:')))
+    if (Object.keys(rest).length === Object.keys(items).length) throw e
+    if (Object.keys(rest).length) await rpc('put_data', { p_items: rest }, keepalive ? { keepalive: true } : undefined)
   }
 }
 
@@ -75,13 +90,15 @@ export function syncNow(): Promise<void> {
         const mine = load<unknown>(k, null), theirs = remote.get(k) ?? null
         const merged = k.startsWith('stats:')
           ? (mine && theirs ? mergeStats(mine as Stats, theirs as Stats) : mine ?? theirs)
-          : mergeToday(mine as Today | null, theirs as Today | null)
+          : k.startsWith('levels:')
+            ? mergeProgress(mine as Progress | null, theirs as Progress | null)
+            : mergeToday(mine as Today | null, theirs as Today | null)
         if (JSON.stringify(merged) !== JSON.stringify(mine)) save(k, merged)
         if (JSON.stringify(merged) !== JSON.stringify(theirs)) push[k] = merged
       }
       // At most 100 keys a call, so a long-time player's first sync isn't one huge request.
       const entries = Object.entries(push)
-      for (let i = 0; i < entries.length; i += 100) await rpc('put_data', { p_items: Object.fromEntries(entries.slice(i, i + 100)) })
+      for (let i = 0; i < entries.length; i += 100) await putItems(Object.fromEntries(entries.slice(i, i + 100)))
       save('synced-at', Date.now())
     } finally {
       syncing = null
@@ -99,6 +116,6 @@ export function pushSoon(key: string): void {
   timer = setTimeout(() => {
     const items = Object.fromEntries([...pending].map((k) => [k, load<unknown>(k, null)]).filter(([, v]) => v != null))
     pending.clear()
-    if (Object.keys(items).length) rpc('put_data', { p_items: items }, { keepalive: true }).catch(() => { /* the next full sync catches up */ })
+    if (Object.keys(items).length) putItems(items, true).catch(() => { /* the next full sync catches up */ })
   }, 800)
 }

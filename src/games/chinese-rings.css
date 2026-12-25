@@ -1,0 +1,30 @@
+/* Chinese Rings: brass rings on a wire loop, each on a post set in a wooden bar. */
+.cr-tray { width: min(100%, 560px); margin-inline: auto; padding: 6px 4px 4px; background: linear-gradient(170deg, var(--pz-felt), color-mix(in srgb, var(--pz-felt) 70%, #000)); }
+@media (min-width: 1000px) { .cr-tray { width: min(100%, 720px); } }
+.cr-svg { display: block; width: 100%; height: auto; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cr-base { fill: var(--pz-wood-2); stroke: var(--pz-wood-edge); stroke-width: 2; }
+.cr-post { fill: var(--pz-ivory); opacity: .7; transform: translateY(54px); transition: transform 240ms cubic-bezier(.3,.8,.3,1.2); }
+.cr-post.is-on { transform: none; }
+.cr-loop { fill: none; stroke: #c9ccd2; stroke-width: 5; stroke-linecap: round; }
+.cr-handle { fill: var(--pz-wood); stroke: var(--pz-wood-edge); stroke-width: 2; }
+.cr-ring-back, .cr-ring-front { fill: none; stroke-width: 6; stroke-linecap: round; transform: translateY(54px); transition: transform 240ms cubic-bezier(.3,.8,.3,1.2); }
+.cr-ring-back { stroke: var(--pz-brass-2); }
+.cr-ring-front { stroke: var(--pz-brass); }
+.cr-ring.is-on .cr-ring-back, .cr-ring.is-on .cr-ring-front { transform: none; }
+.cr-target { fill: transparent; }
+.cr-hit { cursor: pointer; outline: none; }
+.cr-hit:focus-visible .cr-target { fill: color-mix(in srgb, var(--focus) 14%, transparent); stroke: var(--focus); stroke-width: 2; }
+.cr-hit:hover .cr-ring-front { stroke: color-mix(in srgb, var(--pz-brass) 70%, #fff); }
+.cr-hit.is-shake .cr-ring-front { animation: cr-shake 300ms; }
+.cr-hit.is-tip .cr-ring-front { animation: cr-glow 900ms ease-in-out infinite; }
+.cr-num { fill: var(--pz-on-wood); font: 800 12px var(--font-body); text-anchor: middle; pointer-events: none; }
+.cr-tray.is-won .cr-ring-front { stroke: color-mix(in srgb, var(--pz-brass) 60%, #fff); }
+.cr-why { margin: var(--space-2) 0 0; min-height: 1.4em; font-weight: 700; }
+.cr-goal { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.cr-goal-dots { display: flex; gap: 6px; }
+.cr-goal-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--pz-brass-2); background: transparent; box-sizing: border-box; }
+.cr-goal-dots i.is-on { background: var(--pz-brass); }
+.cr-goal-dots i.is-match { box-shadow: 0 0 0 2px var(--success); }
+@keyframes cr-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes cr-glow { 50% { stroke: #fff; stroke-width: 9; } }
+@media (prefers-reduced-motion: reduce) { .cr-post, .cr-ring-back, .cr-ring-front { transition: none; } .cr-hit.is-shake .cr-ring-front, .cr-hit.is-tip .cr-ring-front { animation: none; } }

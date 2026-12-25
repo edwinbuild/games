@@ -41,10 +41,10 @@ module.exports = async ({ page, B, browser }) => {
   await page.waitForTimeout(500)
 
   // A category page opens on its kind, with its own heading.
-  await page.goto(B + '/c/logic/')
-  await page.getByRole('heading', { name: 'Logic games' }).waitFor()
+  await page.goto(B + '/c/puzzles/')
+  await page.getByRole('heading', { name: 'Puzzles' }).waitFor()
   const kinds = await page.locator('.home-main .qg-card').evaluateAll((cs) => cs.map((c) => c.getAttribute('href')))
-  if (kinds.length < 5 || !kinds.includes('/flip-grid/') || kinds.includes('/blind-timer/')) throw new Error('logic page lists ' + kinds)
+  if (kinds.length < 5 || !kinds.includes('/flip-grid/') || kinds.includes('/blind-timer/')) throw new Error('puzzles page lists ' + kinds)
   await page.evaluate(() => localStorage.clear())
 
   // Desktop: the rail is there instead of the chips, and filters from it.

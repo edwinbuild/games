@@ -47,4 +47,6 @@ export const TAGLINES: Record<string, string> = {
   'letter-race': 'Seven letters, one minute, up to eight friends. Long words score big; words nobody else found score double.',
   'higher-lower': 'Up to eight friends, ten country questions: higher or lower? Real numbers, fastest right answer wins.',
   'quick-draw': 'Draw it, guess it. Two to eight friends take turns drawing a word against the clock.',
+  'huarong-pass': 'The old Chinese sliding-block puzzle: free the big block through the gap. 40 levels, the famous 81-move classic, and a new tray every day.',
+  'chinese-rings': 'A thousand-year-old ring puzzle: one simple rule, and nine rings take 341 moves. Learn the pattern, level by level.',
 }

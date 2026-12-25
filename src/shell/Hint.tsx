@@ -1,4 +1,4 @@
-// Hints for the daily logic games: one tap shows a correct next step. Using one marks the day's
+// Hints for the daily puzzle games: one tap shows a correct next step. Using one marks the day's
 // result "with a hint" and keeps it off today's board (a past day's puzzle has no board anyway).
 import { useState } from 'react'
 import { Button } from '../ui/components'

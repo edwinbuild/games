@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { GAMES, LISTED, SKILLS, type GameMeta } from '../src/games/registry.ts'
+import { GAMES, LISTED, SKILLS, skillHeading, type GameMeta } from '../src/games/registry.ts'
 import { TAGLINES } from '../src/games/taglines.ts'
 import { VERSION, VERSIONS } from '../src/versions.ts'
 import { HOW_TO } from '../src/games/howto.ts'
@@ -137,15 +137,15 @@ function categoryPage(k: (typeof SKILLS)[number]) {
   const games = LISTED.filter((g) => g.skill === k.id)
   const list = games.map((g) => `        <li><a href="/${g.slug}/">${esc(g.title)}</a>: ${esc(TAGLINES[g.slug])}</li>`).join('\n')
   return page({
-    title: `${k.label} games | ${SITE.name}`,
+    title: `${skillHeading(k)} | ${SITE.name}`,
     description: `${k.blurb} ${games.length} quick browser games.`,
     path: `/c/${k.id}/`,
     image: '/og/home.png',
     entry: '../../../src/entries/home.tsx',
     bodyAttrs: `data-kind="${k.id}"`,
-    body: `    <div id="root">${homeShell(`${k.label} games`, k.blurb)}</div>
+    body: `    <div id="root">${homeShell(skillHeading(k), k.blurb)}</div>
     <section class="howto">
-      <h2>${esc(k.label)} games</h2>
+      <h2>${esc(skillHeading(k))}</h2>
       <ul>
 ${list}
       </ul>
@@ -182,7 +182,7 @@ const aboutPage = () =>
       <h2>Daily games</h2>
       <p>Daily games give everyone the same puzzle on the same date. A new one starts at midnight in your own time zone.</p>
       <h2>Streaks, hints and the archive</h2>
-      <p>Play a daily game on days in a row to build a streak. Miss a single day and a streak freeze ❄️ keeps it going, once a week. The logic games have hints: one shows a right next step, and a result with a hint stays off that day's board. The <a href="/archive/">archive</a> has every daily puzzle since launch, just for fun.</p>
+      <p>Play a daily game on days in a row to build a streak. Miss a single day and a streak freeze ❄️ keeps it going, once a week. The puzzle games have hints: one shows a right next step, and a result with a hint stays off that day's board. The <a href="/archive/">archive</a> has every daily puzzle since launch, just for fun.</p>
       <h2>What we keep</h2>
       <p>Every game works without signing in: your scores, best results and streaks are saved in this browser on this device. Signing in (with an email link; you need to be 13 or older) keeps them on every device and gives you a username, an icon and friends. There are no ads and no cookies.</p>
       <h2>Today's boards</h2>

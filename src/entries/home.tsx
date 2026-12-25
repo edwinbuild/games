@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useRef, useState, type ComponentType, type CSSProperties } from 'react'
 import { mount, ready } from '../shell/mount'
 import { TAGLINES } from '../games/taglines'
-import { LISTED as ALL_GAMES, playersLabel, SKILLS, type GameMeta, type Skill } from '../games/registry'
+import { LISTED as ALL_GAMES, playersLabel, skillHeading, SKILLS, type GameMeta, type Skill } from '../games/registry'
 import { SITE } from '../site'
 import { formatCount, SHOW_FROM, useRecentPlays } from '../shell/live'
 import { SiteFooter } from '../shell/SiteFooter'
@@ -113,6 +113,7 @@ function initialFilter(): Filter {
   let f: Filter = { when: 'all', kind: 'all' }
   if (raw && typeof raw === 'object') {
     const r = raw as Partial<Filter>
+    if ((r.kind as string) === 'logic') r.kind = 'puzzles' // the Logic category became Puzzles
     f = { when: WHENS.includes(r.when as When) ? (r.when as When) : 'all', kind: SKILLS.some((k) => k.id === r.kind) ? (r.kind as Kind) : 'all' }
   } else if (raw === 'daily' || raw === 'any') f = { when: raw, kind: 'all' }
   else if (raw === 'friends') f = { when: 'all', kind: 'friends' }
@@ -205,7 +206,7 @@ function Home() {
           <header className="today">
             {forced ? (
               <div className="stack" style={{ gap: 'var(--space-2)' }}>
-                <h1 className="site-title">{forced.label} games</h1>
+                <h1 className="site-title">{skillHeading(forced)}</h1>
                 <p className="body muted" style={{ margin: 0 }}>{forced.blurb} <a href="/">See every game</a>.</p>
               </div>
             ) : (

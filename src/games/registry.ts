@@ -1,9 +1,9 @@
 // Every game on the site. This file is also read by scripts/pages.ts
 // (plain Node), so keep it free of imports.
-export type Skill = 'logic' | 'timing' | 'memory' | 'eye' | 'words' | 'crowd' | 'friends'
+export type Skill = 'puzzles' | 'timing' | 'memory' | 'eye' | 'words' | 'crowd' | 'friends'
 /** Categories in the order they're listed, with a name and a line for their page. */
-export const SKILLS: { id: Skill; label: string; blurb: string }[] = [
-  { id: 'logic', label: 'Logic', blurb: 'Puzzles with a best answer: plan, reason, and beat par.' },
+export const SKILLS: { id: Skill; label: string; blurb: string; heading?: string }[] = [
+  { id: 'puzzles', label: 'Puzzles', heading: 'Puzzles', blurb: 'Classic puzzles made digital, and daily brain teasers: levels, stars and a fewest-moves target.' },
   { id: 'timing', label: 'Timing', blurb: 'Stop, drop, pour or let go at exactly the right moment.' },
   { id: 'memory', label: 'Memory', blurb: 'See it for a moment, then bring it back.' },
   { id: 'eye', label: 'Eye & ear', blurb: 'Judge angles, amounts, colours and sounds by eye and ear.' },
@@ -30,6 +30,9 @@ export type GameMeta = {
   /** Who plays: one person, several on one phone, or several online. Defaults to 1. */
   players?: 1 | 'same-phone-2' | 'same-phone-3' | 'online-2' | 'online-2-8'
 }
+
+/** A category page's heading: "Timing games", or its own ("Puzzles"). */
+export const skillHeading = (k: { label: string; heading?: string }) => k.heading ?? `${k.label} games`
 
 /** Short label for multiplayer games ("2 players", "Online · 2"), or null for solo games. */
 export function playersLabel(g: GameMeta): string | null {
@@ -165,7 +168,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'pistachio',
     sample: '7 moves',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'spot-race',
@@ -206,7 +209,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'lilac',
     sample: '41 of 60',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'fair-slice',
@@ -236,7 +239,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'butter',
     sample: '38 of 40',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'odd-pick',
@@ -276,7 +279,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'glacier',
     sample: '9 turns',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'light-path',
@@ -286,7 +289,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'sunbeam',
     sample: '2 mirrors',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'pendulum-stop',
@@ -346,7 +349,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'olive',
     sample: '3 weights',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'untangle-lights',
@@ -356,7 +359,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'twilight',
     sample: '9 moves',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'word-ladder',
@@ -376,7 +379,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'fern',
     sample: '1:24',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'rule-stack',
@@ -386,7 +389,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'amber',
     sample: '12/12 in 3:05',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'hidden-word',
@@ -446,7 +449,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'marble',
     sample: '6 tilts',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'sum-path',
@@ -456,7 +459,7 @@ export const GAMES: GameMeta[] = [
     daily: true,
     color: 'mango',
     sample: '13 squares',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'dots-and-boxes',
@@ -466,7 +469,7 @@ export const GAMES: GameMeta[] = [
     daily: false,
     color: 'salmon',
     sample: '9–7',
-    skill: 'logic',
+    skill: 'puzzles',
   },
   {
     slug: 'higher-lower',
@@ -500,6 +503,26 @@ export const GAMES: GameMeta[] = [
     sample: '2nd of 5',
     players: 'online-2-8',
     skill: 'friends',
+  },
+  {
+    slug: 'huarong-pass',
+    title: 'Huarong Pass',
+    emoji: '🧱',
+    instructions: 'Slide the wooden blocks to get the big block out through the gap at the bottom. Fewer moves is better.',
+    daily: true,
+    color: 'walnut',
+    sample: '24 moves',
+    skill: 'puzzles',
+  },
+  {
+    slug: 'chinese-rings',
+    title: 'Chinese Rings',
+    emoji: '⛓️',
+    instructions: 'Take the rings off the loop. Ring 1 can always move; any other ring only when the ring before it is the only one on.',
+    daily: true,
+    color: 'brass',
+    sample: '21 moves',
+    skill: 'puzzles',
   },
 ]
 

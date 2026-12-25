@@ -182,4 +182,14 @@ export const HOW_TO: Record<string, string[]> = {
     'Create a room and send the link (or the five-letter code); two to eight players can join. Everyone takes one turn to draw. The drawer sees a word and has 45 seconds to draw it; everyone else sees the drawing appear live and types guesses.',
     'The first right guess scores 2 points, and the drawer gets 1 for a drawing someone guessed. Plurals and capitals don’t matter, and a guess one letter off shows “close!” only to you. Guesses are shown only to your room and are filtered for rude words.',
   ],
+  'huarong-pass': [
+    'Blocks sit in a tray four squares wide and five tall, with a gap in the bottom edge. Drag a block (or tap it, then tap where it should go) to slide it through the empty squares; it can turn corners. Get the big block to the bottom middle and it slides out.',
+    'One move is one block moved any distance, and moving the same block again straight away is still the same move, the way the puzzle has always been counted. Each tray says the fewest moves possible, found by a computer trying every position. Three stars means you matched it without a hint.',
+    "Known in China as Huarong Dao, after the pass where the warlord Cao Cao (the big block) escaped his enemies' generals (the long blocks) and soldiers (the small ones). Sliding-block trays like it were sold in Europe and America from about 1900. The classic layout, level 37 here, takes at least 81 moves.",
+  ],
+  'chinese-rings': [
+    "Rings hang on a wire loop, numbered from the loop's open end on the right. Tap a ring to move it on or off. Ring 1 can always move. Any other ring can move only when the ring just before it is on and every ring before that is off.",
+    'That one rule makes a long chain: three rings take 5 moves, five take 21, nine take 341. Each level says the fewest moves; going back the way you came costs extra. Some levels ask you to put rings on, or to make a pattern, shown above the loop.',
+    "Called the Baguenaudier in France and Cardano's rings in Italy, the puzzle is known in China as the Nine Linked Rings, and is said to be about a thousand years old. Its sequence of moves is the same one later used in computers as the Gray code.",
+  ],
 }

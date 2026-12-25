@@ -1,0 +1,28 @@
+/* Huarong Pass: wooden blocks in a tray, a gap in the bottom edge for the big block. */
+.hr-wrap { width: min(100%, 360px); margin-inline: auto; }
+@media (min-width: 1000px) { .hr-wrap { width: min(440px, calc((100dvh - 300px) * .8)); min-width: 320px; } }
+.hr-tray { --hr-pad: clamp(8px, 2.6vw, 14px); padding: var(--hr-pad); }
+.hr-board { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; background: var(--pz-felt); box-shadow: inset 0 3px 8px rgb(0 0 0 / .35); touch-action: none; user-select: none; -webkit-user-select: none; }
+.hr-gap { position: absolute; left: 25%; width: 50%; top: 100%; height: var(--hr-pad); background: var(--pz-felt); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25); }
+.hr-hole { position: absolute; display: grid; place-items: center; pointer-events: none; }
+.hr-hole::before { content: ''; width: 14%; aspect-ratio: 1; border-radius: 50%; background: rgb(0 0 0 / .25); }
+.hr-piece { position: absolute; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; transition: left 110ms ease-out, top 110ms ease-out; z-index: 1; }
+.hr-piece.is-drag { z-index: 3; cursor: grabbing; transition-duration: 60ms; }
+.hr-face { position: absolute; inset: 3px; border-radius: 9px; display: grid; place-items: center; }
+.hr-piece--S .hr-face { border-radius: 50% / 46%; inset: 5px; }
+.hr-piece--V .hr-face { background-image: linear-gradient(90deg, transparent 46%, rgb(0 0 0 / .12) 46% 54%, transparent 54%), repeating-linear-gradient(100deg, rgb(255 255 255 / .06) 0 3px, transparent 3px 9px), linear-gradient(150deg, var(--pz-wood), var(--pz-wood-2)); }
+.hr-piece--H .hr-face { background-image: linear-gradient(0deg, transparent 44%, rgb(0 0 0 / .12) 44% 56%, transparent 56%), repeating-linear-gradient(10deg, rgb(255 255 255 / .06) 0 3px, transparent 3px 9px), linear-gradient(150deg, var(--pz-wood), var(--pz-wood-2)); }
+.hr-piece--B .hr-face { background: radial-gradient(circle at 35% 28%, #e0644c, #b8321f 62%, #8f2414); border-color: #5e170c; }
+.hr-seal { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--pz-brass); border: 2px solid var(--pz-brass-2); color: var(--pz-on-wood); font-size: clamp(16px, 6vw, 30px); line-height: 1; }
+.hr-piece:focus-visible { outline: none; }
+.hr-piece:focus-visible .hr-face { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hr-piece.is-picked .hr-face { outline: 3px solid var(--pz-brass); outline-offset: 1px; }
+.hr-piece.is-tip .hr-face { animation: hr-pulse 900ms ease-in-out infinite; }
+.hr-piece.is-shake .hr-face { animation: hr-shake 260ms; }
+.hr-piece.is-out { transform: translateY(110%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform 650ms cubic-bezier(.5,0,.8,.6) 80ms, opacity 300ms 450ms, visibility 0s 750ms; }
+.hr-piece:disabled { cursor: default; }
+.hr-target, .hr-ghost { position: absolute; box-sizing: border-box; border: 3px dashed var(--pz-brass); border-radius: 10px; background: color-mix(in srgb, var(--pz-brass) 20%, transparent); margin: 0; padding: 0; z-index: 2; cursor: pointer; }
+.hr-ghost { pointer-events: none; z-index: 0; }
+@keyframes hr-pulse { 50% { outline: 4px solid var(--pz-brass); outline-offset: 2px; } }
+@keyframes hr-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .hr-piece { transition: none; } .hr-piece.is-tip .hr-face, .hr-piece.is-shake .hr-face { animation: none; } }

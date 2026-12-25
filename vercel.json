@@ -71,6 +71,11 @@
       "source": "/stats/",
       "destination": "/admin/",
       "permanent": false
+    },
+    {
+      "source": "/c/logic/",
+      "destination": "/c/puzzles/",
+      "permanent": true
     }
   ]
 }
