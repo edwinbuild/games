@@ -53,4 +53,7 @@ export const TAGLINES: Record<string, string> = {
   'twin-rings': 'Two brass rings of glass marbles that cross at two points: turn them to sort the colours back. 27 levels and new rings every day.',
   'matchsticks': 'Parlour matchstick puzzles: move a match or two to make squares, or put a wrong sum right. 32 levels and a new puzzle every day.',
   'secret-box': 'A Japanese-style secret box: find the hidden order of sliding panels that lets the lid come off. 27 boxes and a new one every day.',
+  'river-crossing': 'The old river-crossing puzzles: wolf, goat and cabbage, explorers and bears, knights and squires, and a torch on a bridge at night. 26 levels and a new one every day.',
+  'water-jugs': "The classic measuring puzzle: fill, empty and pour glass jugs until one holds exactly the amount asked. 28 levels, Tartaglia's eight-pint share, and a new one each day.",
+  'twelve-coins': 'Find the fake coin with a balance scale in as few weighings as possible. The scale is fair but never lucky for you. 24 levels, the famous twelve coins, and a new set each day.',
 }

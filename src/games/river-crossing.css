@@ -1,0 +1,64 @@
+/* River Crossing: two grassy banks, a river with a little wooden boat (or, at night, a plank bridge
+   and a torch). Everything is placed in percentages of the scene so it scales from phone to desk. */
+.rc-story { margin: 0 auto var(--space-3); max-width: 36em; text-wrap: pretty; }
+.rc-wrap { width: min(100%, 440px); margin-inline: auto; }
+@media (min-width: 1000px) { .rc-wrap { width: min(560px, calc(100dvh - 490px)); min-width: 380px; } }
+.rc-scene { --rc-grass: #7fb85a; --rc-grass-2: #5f9a43; --rc-water: #4f9fd0; --rc-water-2: #3a84b8;
+  position: relative; aspect-ratio: 1; container-type: inline-size; border-radius: 18px; overflow: hidden;
+  border: 3px solid var(--pz-wood-edge); box-shadow: 0 4px 0 var(--drop); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.rc-scene.is-night { --rc-grass: #3f6a45; --rc-grass-2: #2d5234; --rc-water: #1f3d63; --rc-water-2: #172f4f; }
+.rc-bank { position: absolute; left: 0; right: 0; background: radial-gradient(circle at 20% 30%, rgb(255 255 255 / .12) 0 6px, transparent 7px) 0 0 / 46px 38px, linear-gradient(var(--rc-grass), var(--rc-grass-2)); }
+.rc-bank--far { top: 0; height: 30%; box-shadow: inset 0 -6px 0 #c9a46a; }
+.rc-bank--near { bottom: 0; height: 30%; box-shadow: inset 0 6px 0 #c9a46a; }
+.rc-label { position: absolute; right: 5px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 800 10px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgb(20 40 20 / .8); padding: 6px 3px; border-radius: 6px; }
+.rc-water { position: absolute; left: 0; right: 0; top: 30%; height: 40%;
+  background: repeating-linear-gradient(170deg, transparent 0 22px, rgb(255 255 255 / .13) 22px 25px, transparent 25px 48px), linear-gradient(var(--rc-water), var(--rc-water-2));
+  background-size: 160px 100%, 100% 100%; animation: rc-flow 6s linear infinite; }
+.is-night .rc-water::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 30%, rgb(255 255 255 / .5) 0 1px, transparent 2px) 0 0 / 37px 29px; opacity: .6; }
+.rc-bridge { position: absolute; left: 45%; top: 27%; height: 46%; width: 54cqw; transform: translateX(-50%);
+  background: repeating-linear-gradient(0deg, var(--pz-wood) 0 9px, var(--pz-wood-edge) 9px 11px); border-inline: 4px solid var(--pz-wood-edge); opacity: .92; }
+.rc-boat { position: absolute; left: 45%; height: 16cqw; transform: translate(-50%, -50%); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1;
+  transition: top var(--rc-sail) cubic-bezier(.45,.05,.4,1); }
+.rc-hull { position: absolute; inset: 22% 0 0; border-radius: 6px 6px 48% 48% / 6px 6px 80% 80%;
+  background: repeating-linear-gradient(0deg, transparent 0 7px, rgb(0 0 0 / .12) 7px 8px), linear-gradient(var(--pz-wood), var(--pz-wood-2));
+  border: 3px solid var(--pz-wood-edge); box-shadow: 0 5px 0 rgb(0 0 0 / .18); animation: rc-bob 2.4s ease-in-out infinite; }
+.rc-boat--torch .rc-hull { background: none; border: 0; box-shadow: none; animation: none; }
+.rc-flame { position: absolute; right: -10cqw; top: -6cqw; font-size: 8cqw; line-height: 1; filter: drop-shadow(0 0 8px #ffb347); animation: rc-flicker 1.1s ease-in-out infinite; transition: opacity .6s, transform .6s; }
+.rc-boat.is-out .rc-flame { opacity: .15; transform: scale(.5); filter: none; }
+.rc-boat:focus-visible { outline: none; }
+.rc-boat:focus-visible .rc-hull { outline: 3px solid var(--focus); outline-offset: 3px; }
+.rc-boat:disabled { cursor: default; }
+.rc-ch { position: absolute; width: min(13cqw, 58px); aspect-ratio: 1; transform: translate(-50%, -50%); margin: 0; padding: 0; border-radius: 50%; cursor: pointer; z-index: 2;
+  border: 3px solid var(--pz-wood-edge); background: radial-gradient(circle at 35% 30%, var(--pz-ivory), color-mix(in srgb, var(--pz-ivory) 70%, var(--pz-wood))); box-shadow: 0 0 0 3px var(--rc-team), 0 3px 0 rgb(0 0 0 / .25);
+  transition: left var(--rc-sail) cubic-bezier(.45,.05,.4,1), top var(--rc-sail) cubic-bezier(.45,.05,.4,1), transform 160ms; }
+.rc-ch.is-aboard { z-index: 3; }
+.rc-ch:not(:disabled):hover { transform: translate(-50%, -56%); }
+.rc-ch:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.rc-ch:disabled { cursor: default; }
+.rc-face { display: grid; place-items: center; width: 100%; height: 100%; font-size: min(7.4cqw, 32px); line-height: 1; }
+.rc-badge { position: absolute; right: -5px; bottom: -5px; min-width: 18px; padding: 1px 3px; border-radius: 9px; background: #fff; color: #1b1b1b; border: 2px solid var(--pz-wood-edge); font: 800 11px/14px var(--font-body); text-align: center; box-sizing: border-box; }
+.rc-badge--w { font-size: 10px; }
+.rc-oar { position: absolute; left: -6px; bottom: -6px; font-size: 13px; line-height: 1; background: #fff; border-radius: 50%; padding: 2px; border: 2px solid var(--pz-wood-edge); }
+.rc-ch.is-tip { animation: rc-tip 900ms ease-in-out infinite; }
+.rc-ch.is-bad { animation: rc-bad 420ms ease-in-out 3; box-shadow: 0 0 0 4px #e5484d, 0 0 18px #e5484d; }
+.rc-bubble { position: absolute; transform: translate(-50%, -50%); z-index: 4; font-size: min(9cqw, 40px); line-height: 1; padding: 6px 8px; background: #fff; border: 3px solid #1b1b1b; border-radius: 16px; animation: rc-pop 300ms cubic-bezier(.3,1.6,.5,1) both; pointer-events: none; }
+.rc-scene.is-won .rc-bank--far { animation: rc-glow 900ms ease-out 2; }
+.rc-say { min-height: 1.4em; margin: var(--space-2) 0 0; font-weight: 700; text-wrap: balance; }
+.rc-go { display: flex; justify-content: center; margin-top: var(--space-2); }
+.rc-cross { font: 800 17px/1 var(--font-body); padding: 14px 26px; border-radius: var(--radius-pill); border: var(--border-edge, 3px) solid var(--edge); background: var(--game); color: var(--on-fill, #1b1b1b); box-shadow: 0 4px 0 var(--drop); cursor: pointer; min-width: 200px; }
+.rc-cross:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--drop); }
+.rc-cross:disabled { opacity: .55; cursor: default; box-shadow: none; }
+.rc-cross:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.rc-low { color: var(--danger, #b42318); font-weight: 800; }
+@keyframes rc-flow { to { background-position: 160px 0, 0 0; } }
+@keyframes rc-bob { 50% { transform: translateY(2px) rotate(.6deg); } }
+@keyframes rc-flicker { 50% { transform: scale(1.08) rotate(-4deg); } }
+@keyframes rc-tip { 50% { box-shadow: 0 0 0 6px var(--pz-brass), 0 0 16px var(--pz-brass); } }
+@keyframes rc-bad { 25% { transform: translate(-58%, -50%) rotate(-8deg); } 75% { transform: translate(-42%, -50%) rotate(8deg); } }
+@keyframes rc-pop { from { transform: translate(-50%, -30%) scale(.3); opacity: 0; } }
+@keyframes rc-glow { 50% { filter: brightness(1.25) saturate(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .rc-water, .rc-hull, .rc-flame, .rc-ch.is-tip, .rc-scene.is-won .rc-bank--far { animation: none; }
+  .rc-ch.is-bad { animation: none; }
+  .rc-boat, .rc-ch { transition-duration: 1ms; }
+}
