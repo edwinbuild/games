@@ -211,3 +211,40 @@
 /* Chinese Rings: three rings on a wire drop off in order. */
 .demo-cr-wire { position: absolute; left: 50px; right: 4px; top: 22px; height: 3px; border-radius: 2px; background: var(--line); }
 .demo-cr-ring { position: absolute; width: 14px; height: 26px; margin-left: -7px; border: 3px solid var(--line); border-radius: 50%; box-sizing: border-box; background: transparent; }
+/* Four Cubes */
+.demo-fc-cube { position: absolute; width: 16px; height: 16px; display: grid; place-items: center; font-size: 10px; line-height: 1; color: var(--line); background: var(--paper); border: 2px solid var(--line); border-radius: 3px; box-sizing: border-box; }
+.demo-fc-turn > .demo-text { font-size: 10px; }
+/* Twin Rings */
+.demo-tw-ring { position: absolute; top: 8px; width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; box-sizing: border-box; transform-origin: 50% 50%; }
+.demo-tw-dot { position: absolute; width: 8px; height: 8px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--line); }
+/* Matchsticks */
+.demo-ms { position: absolute; background: var(--paper); border: 1.5px solid var(--line); border-radius: 2px; box-sizing: border-box; }
+.demo-ms--h { width: 24px; height: 4px; }
+.demo-ms--v { width: 4px; height: 24px; }
+/* Secret Box */
+.demo-sb-box { position: absolute; left: 66px; top: 26px; width: 66px; height: 40px; border: 2px solid var(--line); border-radius: 4px; box-sizing: border-box; }
+.demo-sb-panel { position: absolute; left: 72px; top: 44px; width: 30px; height: 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 2px; box-sizing: border-box; }
+.demo-sb-lid { position: absolute; left: 62px; top: 18px; width: 74px; height: 10px; background: var(--line); border-radius: 3px; }
+/* River Crossing */
+.demo-rc-river { position: absolute; left: 60px; right: 0; top: 22px; height: 30px; background: var(--paper); opacity: .8; border-radius: 4px; }
+.demo-rc-boat { position: absolute; left: 96px; top: 50px; width: 30px; height: 10px; background: var(--line); border-radius: 0 0 10px 10px; }
+.demo-rc-who { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); box-sizing: border-box; }
+/* Water Jugs */
+.demo-wj-jug { position: absolute; bottom: 6px; width: 24px; border: 2px solid var(--line); border-top: 0; border-radius: 0 0 5px 5px; box-sizing: border-box; overflow: hidden; }
+.demo-wj-water { position: absolute; left: 0; right: 0; bottom: 0; background: var(--line); opacity: .7; }
+/* Twelve Coins */
+.demo-tc-post { position: absolute; left: 97px; top: 24px; width: 4px; height: 40px; background: var(--line); border-radius: 2px; }
+.demo-tc-beam { position: absolute; left: 66px; top: 22px; width: 66px; height: 4px; background: var(--line); border-radius: 2px; transform-origin: 50% 50%; }
+.demo-tc-pan { position: absolute; top: 8px; width: 22px; text-align: center; font-size: 8px; line-height: 1; color: var(--line); border-bottom: 3px solid var(--line); border-radius: 0 0 8px 8px; padding-bottom: 1px; }
+/* Pentomino Box */
+.demo-pb-box { position: absolute; left: 82px; top: 12px; width: 49px; height: 31px; border: 2px solid var(--line); border-radius: 3px; box-sizing: border-box; }
+.demo-pb-piece { position: absolute; }
+.demo-pb-piece > i { position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.5px solid var(--line); box-sizing: border-box; }
+/* Peg Solitaire */
+.demo-ps-hole, .demo-ps-peg { position: absolute; width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; }
+.demo-ps-hole { border: 1.5px dashed var(--line); }
+.demo-ps-peg { background: var(--line); }
+/* Rolling Die */
+.demo-rd-floor { position: absolute; left: 56px; right: 4px; top: 54px; height: 3px; background: var(--line); border-radius: 2px; }
+.demo-rd-goal { position: absolute; left: 116px; top: 36px; width: 18px; height: 18px; border: 2px dashed var(--line); border-radius: 4px; box-sizing: border-box; display: grid; place-items: center; font: 800 9px/1 var(--font-body); color: var(--line); }
+.demo-rd-die { position: absolute; left: 62px; top: 36px; width: 18px; height: 18px; background: var(--paper); border: 2px solid var(--line); border-radius: 4px; box-sizing: border-box; transform-origin: 100% 100%; }

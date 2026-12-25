@@ -859,6 +859,145 @@ function RingsDemo() {
   )
 }
 
+/** Four Cubes: one cube in the stack turns until its side shows the missing mark. */
+function FourCubesDemo() {
+  const d = 4
+  const marks = ['●', '■', '▲']
+  return (
+    <Scene still={3.2}>
+      {marks.map((m, i) => <span key={i} className="demo-fc-cube" style={{ left: 96, top: 2 + i * 17 }}>{m}</span>)}
+      <A d={d} className="demo-fc-cube demo-fc-turn" style={{ left: 96, top: 53 }} k="0%,20%{transform:scaleX(1)}30%{transform:scaleX(0)}40%,55%{transform:scaleX(1)}65%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}">
+        <Frames d={d} frames={[['■', 0, 30], ['●', 30, 65], ['◆', 65, 100]]} style={{ fontSize: 10 }} />
+      </A>
+      <A d={d} className="demo-small" style={{ left: 120, top: 56 }} k={show([[76, 100]])}>✓</A>
+    </Scene>
+  )
+}
+
+/** Twin Rings: two crossing rings of marbles; one ring turns. */
+function TwinRingsDemo() {
+  const d = 4
+  const dots = (n: number) => range(n).map((i) => { const a = (i / n) * Math.PI * 2; return <span key={i} className="demo-tw-dot" style={{ left: 22 + Math.cos(a) * 20, top: 22 + Math.sin(a) * 20 }} /> })
+  return (
+    <Scene still={1}>
+      <span className="demo-tw-ring" style={{ left: 58 }}>{dots(8)}</span>
+      <A d={d} className="demo-tw-ring" style={{ left: 86 }} ease="cubic-bezier(.5,0,.5,1)" k="0%,15%{transform:rotate(0)}40%,60%{transform:rotate(45deg)}85%,100%{transform:rotate(90deg)}">{dots(8)}</A>
+    </Scene>
+  )
+}
+
+/** Matchsticks: one match lifts and moves to close a square. */
+function MatchsticksDemo() {
+  const d = 4
+  const h = (x: number, y: number) => <span className="demo-ms demo-ms--h" style={{ left: x, top: y }} />
+  const v = (x: number, y: number) => <span className="demo-ms demo-ms--v" style={{ left: x, top: y }} />
+  return (
+    <Scene still={3.4}>
+      {h(70, 8)}{h(94, 8)}{h(70, 34)}{v(68, 10)}{v(92, 10)}{v(116, 10)}
+      <A d={d} className="demo-ms demo-ms--h" style={{ left: 94, top: 60 }} ease="ease-in-out" k="0%,20%{transform:translate(0,0)}35%{transform:translate(0,-14px)}55%,100%{transform:translate(0,-26px)}" />
+      <A d={d} className="demo-small" style={{ left: 70, top: 64 }} k={show([[60, 100]])}>2 squares</A>
+    </Scene>
+  )
+}
+
+/** Secret Box: a panel slides along, then the lid slides off. */
+function SecretBoxDemo() {
+  const d = 4.4
+  return (
+    <Scene still={3.6}>
+      <span className="demo-sb-box" />
+      <A d={d} className="demo-sb-panel" ease="ease-in-out" k="0%,12%{transform:translateX(0)}28%,100%{transform:translateX(14px)}" />
+      <A d={d} className="demo-sb-lid" ease="ease-in-out" k="0%,40%{transform:translate(0,0)}62%,92%{transform:translate(-18px,-12px) rotate(-8deg)}100%{transform:translate(0,0)}" />
+      <A d={d} className="demo-small" style={{ left: 90, top: 30 }} k={show([[62, 92]])}>★</A>
+    </Scene>
+  )
+}
+
+/** River Crossing: the boat ferries a passenger across and back. */
+function RiverDemo() {
+  const d = 4.4
+  const row = 'cubic-bezier(.45,0,.55,1)'
+  return (
+    <Scene still={2.2}>
+      <span className="demo-rc-river" />
+      <A d={d} className="demo-rc-boat" ease={row} k="0%,10%{transform:translateY(0)}40%,60%{transform:translateY(-30px)}90%,100%{transform:translateY(0)}" />
+      <A d={d} className="demo-rc-who" style={{ left: 106, top: 48 }} ease={row} k="0%,10%{transform:translateY(0);opacity:1}40%,55%{transform:translateY(-30px);opacity:1}60%{transform:translate(12px,-38px);opacity:1}100%{transform:translate(12px,-38px);opacity:1}" />
+      <span className="demo-rc-who" style={{ left: 86, top: 56 }} />
+    </Scene>
+  )
+}
+
+/** Water Jugs: one jug pours into the other until it's full. */
+function JugsDemo() {
+  const d = 4
+  return (
+    <Scene still={2.4}>
+      <span className="demo-wj-jug" style={{ left: 72, height: 50 }}><A d={d} className="demo-wj-water" k="0%,20%{height:100%}60%,100%{height:40%}" /></span>
+      <span className="demo-wj-jug" style={{ left: 104, height: 30 }}><A d={d} className="demo-wj-water" k="0%,20%{height:0%}60%,100%{height:100%}" /></span>
+      <A d={d} className="demo-small" style={{ left: 72, top: 0 }} k={show([[62, 100]])}>4 L ✓</A>
+    </Scene>
+  )
+}
+
+/** Twelve Coins: the balance tips one way, then the other. */
+function CoinsDemo() {
+  const d = 4
+  return (
+    <Scene still={1}>
+      <span className="demo-tc-post" />
+      <A d={d} className="demo-tc-beam" ease="cubic-bezier(.3,1.4,.5,1)" k="0%,10%{transform:rotate(0)}25%,50%{transform:rotate(-12deg)}65%,90%{transform:rotate(10deg)}100%{transform:rotate(0)}">
+        <span className="demo-tc-pan" style={{ left: -4 }}>●●</span><span className="demo-tc-pan" style={{ right: -4 }}>●●</span>
+      </A>
+    </Scene>
+  )
+}
+
+/** Pentomino Box: pieces slide into a box until it's full. */
+function PentominoDemo() {
+  const d = 4.4
+  const c = 9
+  const piece = (cells: [number, number][], at: number, from: [number, number]) => (
+    <A d={d} className="demo-pb-piece" style={{ left: 84, top: 14 }} ease="cubic-bezier(.3,.8,.4,1)" k={`0%,${at}%{transform:translate(${from[0]}px,${from[1]}px);opacity:0}${at + 4}%{opacity:1}${at + 16}%,92%{transform:translate(0,0);opacity:1}100%{opacity:0}`}>
+      {cells.map(([x, y], i) => <i key={i} style={{ left: x * c, top: y * c }} />)}
+    </A>
+  )
+  return (
+    <Scene still={4}>
+      <span className="demo-pb-box" />
+      {piece([[0, 0], [1, 0], [2, 0], [0, 1], [0, 2]], 5, [-40, 0])}
+      {piece([[1, 1], [2, 1], [1, 2], [2, 2], [3, 2]], 28, [-40, 20])}
+      {piece([[3, 0], [4, 0], [3, 1], [4, 1], [4, 2]], 51, [20, -20])}
+    </Scene>
+  )
+}
+
+/** Peg Solitaire: a peg jumps over its neighbour, which comes off. */
+function PegDemo() {
+  const d = 3.6
+  return (
+    <Scene still={2.6}>
+      {range(5).map((i) => <span key={i} className="demo-ps-hole" style={{ left: 64 + i * 15, top: 40 }} />)}
+      <span className="demo-ps-peg" style={{ left: 64, top: 40 }} />
+      <A d={d} className="demo-ps-peg" style={{ left: 79, top: 40 }} k="0%,40%{opacity:1;transform:scale(1)}52%,100%{opacity:0;transform:scale(.3)}" />
+      <A d={d} className="demo-ps-peg" style={{ left: 94, top: 40 }} ease="ease-in-out" k="0%,15%{transform:translate(0,0)}30%{transform:translate(-15px,-14px)}45%,100%{transform:translate(-30px,0)}" />
+    </Scene>
+  )
+}
+
+/** Rolling Die: the die tips over three times to the goal. */
+function DieDemo() {
+  const d = 4
+  return (
+    <Scene still={3.4}>
+      <span className="demo-rd-floor" />
+      <span className="demo-rd-goal">6</span>
+      <A d={d} className="demo-rd-die" ease="cubic-bezier(.5,0,.5,1)" k="0%,10%{transform:translateX(0) rotate(0)}30%{transform:translateX(18px) rotate(90deg)}50%{transform:translateX(36px) rotate(180deg)}70%,100%{transform:translateX(54px) rotate(270deg)}">
+        <Frames d={d} frames={[['1', 0, 20], ['3', 20, 40], ['5', 40, 60], ['6', 60, 100]]} style={{ fontSize: 10 }} />
+      </A>
+    </Scene>
+  )
+}
+
 export const DEMOS: Record<string, () => ReactNode> = {
   'blind-timer': BlindTimerDemo,
   'reaction-chain': ReactionChainDemo,
@@ -902,6 +1041,16 @@ export const DEMOS: Record<string, () => ReactNode> = {
   'tilt': TiltDemo,
   'huarong-pass': HuarongDemo,
   'chinese-rings': RingsDemo,
+  'four-cubes': FourCubesDemo,
+  'twin-rings': TwinRingsDemo,
+  'matchsticks': MatchsticksDemo,
+  'secret-box': SecretBoxDemo,
+  'river-crossing': RiverDemo,
+  'water-jugs': JugsDemo,
+  'twelve-coins': CoinsDemo,
+  'pentomino-box': PentominoDemo,
+  'peg-solitaire': PegDemo,
+  'rolling-die': DieDemo,
   'sum-path': SumPathDemo,
   'dots-and-boxes': DotsDemo,
   'higher-lower': HigherLowerDemo,
