@@ -1,0 +1,42 @@
+/* Matchsticks: wooden matches with red heads on a dark green baize. */
+.ms-goal { margin: 0 0 var(--space-2); text-align: center; font-size: 1.05rem; }
+.ms-tray { width: min(100%, 440px); margin-inline: auto; padding: clamp(6px, 2vw, 12px); }
+.ms-tray--eq { width: min(100%, 620px); }
+@media (min-width: 1000px) { .ms-tray { width: min(100%, 520px); } .ms-tray--eq { width: min(100%, 720px); } }
+.ms-svg { display: block; width: 100%; height: auto; max-height: calc(100dvh - 330px); min-height: 150px; border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--pz-felt) 80%, #fff 6%), var(--pz-felt) 55%, color-mix(in srgb, var(--pz-felt) 70%, #000)); box-shadow: inset 0 3px 10px rgb(0 0 0 / .4); }
+.ms-dot { fill: rgb(255 255 255 / .22); }
+.ms-stick { fill: #f0d29e; stroke: #9c6c33; stroke-width: 1.6; }
+.ms-grain { fill: rgb(156 108 51 / .28); }
+.ms-head { fill: #c8321f; stroke: #6e150a; stroke-width: 1.6; }
+.ms-shine { fill: rgb(255 255 255 / .35); }
+.ms-match { filter: drop-shadow(0 2.5px 1.5px rgb(0 0 0 / .45)); }
+.ms-hit { fill: transparent; }
+.ms-at { cursor: grab; outline: none; }
+.ms-at.is-fixed { cursor: default; }
+.ms-at.is-fixed .ms-stick { fill: #dcbf8c; }
+.ms-lifter { transition: transform 140ms ease-out; }
+.ms-at.is-lift .ms-lifter { transform: translate(-3px, -7px); }
+.ms-at.is-lift .ms-match { filter: drop-shadow(3px 9px 4px rgb(0 0 0 / .45)); }
+.ms-at.is-lift .ms-stick { stroke: var(--pz-brass); stroke-width: 3; }
+.ms-at.is-dragging { opacity: .25; }
+.ms-at:focus-visible .ms-hit { fill: rgb(255 255 255 / .14); stroke: var(--focus); stroke-width: 3; }
+.ms-at.is-shake .ms-lifter { animation: ms-shake 300ms; }
+.ms-at.is-tip .ms-lifter { animation: ms-glow 1s ease-in-out infinite; }
+.ms-at:not(.is-lift):not(.is-fixed) .ms-lifter { animation: ms-drop 220ms ease-out; }
+.ms-held { pointer-events: none; }
+.ms-held .ms-match { filter: drop-shadow(4px 12px 5px rgb(0 0 0 / .5)); }
+.ms-slot { cursor: pointer; outline: none; }
+.ms-slot rect { fill: rgb(255 255 255 / .06); stroke: rgb(255 255 255 / .45); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.ms-slot.is-gone rect { fill: rgb(240 210 158 / .1); stroke: rgb(240 210 158 / .5); }
+.ms-slot.is-over rect, .ms-slot:focus-visible rect { fill: color-mix(in srgb, var(--pz-brass) 35%, transparent); stroke: var(--pz-brass); stroke-dasharray: none; }
+.ms-ghost rect { fill: color-mix(in srgb, var(--pz-brass) 30%, transparent); stroke: var(--pz-brass); stroke-width: 3; stroke-dasharray: 8 6; animation: ms-pulse 1s ease-in-out infinite; }
+.ms-svg.is-won .ms-match { filter: drop-shadow(0 0 6px rgb(255 196 90 / .9)); }
+.ms-svg.is-won .ms-head { fill: #ff7a2e; transition: fill 400ms; }
+.ms-read { margin: var(--space-2) 0 0; font: 800 1.25rem/1 var(--font-display); letter-spacing: .04em; }
+.ms-say { margin: var(--space-2) 0 0; min-height: 1.4em; font-weight: 700; }
+@keyframes ms-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes ms-glow { 50% { transform: translateY(-6px); filter: drop-shadow(0 0 8px #ffd27a); } }
+@keyframes ms-pulse { 50% { opacity: .45; } }
+@keyframes ms-drop { from { transform: translate(-2px, -6px); } }
+@media (prefers-reduced-motion: reduce) { .ms-lifter, .ms-svg.is-won .ms-head { transition: none; } .ms-at, .ms-at .ms-lifter, .ms-ghost rect { animation: none !important; } }

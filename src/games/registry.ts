@@ -550,6 +550,26 @@ export const GAMES: GameMeta[] = [
     skill: 'puzzles',
     classic: true,
   },
+  {
+    slug: 'matchsticks',
+    title: 'Matchsticks',
+    emoji: '🔥',
+    instructions: 'Move the matches the puzzle says to make the squares or the true sum it asks for. Your time counts.',
+    daily: true,
+    color: 'ember',
+    sample: '1m 20s',
+    skill: 'puzzles',
+  },
+  {
+    slug: 'secret-box',
+    title: 'Secret Box',
+    emoji: '📦',
+    instructions: 'Slide the box’s panels in the right order until the lid comes off. Fewer moves is better.',
+    daily: true,
+    color: 'cedar',
+    sample: '12 moves',
+    skill: 'puzzles',
+  },
 ]
 
 /** Games with a card on the home page, in the sitemap and suggested as "play next". */

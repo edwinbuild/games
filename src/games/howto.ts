@@ -201,5 +201,14 @@ export const HOW_TO: Record<string, string[]> = {
     'Two brass rings of glass marbles cross at two points, so the marbles there belong to both rings. Turn a ring one slot at a time: drag round it, press the arrow keys beside it, or tab to a ring and use the arrow keys on your keyboard. Every colour has its own mark as well. Put each marble on the faint colour behind its slot.',
     'One step is one ring turned by one slot. Each puzzle was mixed up with a number of random steps, and a computer searching from both ends at once finds the true fewest steps back, which is the target shown. Three stars means you matched it without a hint. Early levels have small rings and two colours; later ones have three and four colours on bigger rings.',
     'Puzzles with two crossing rings of balls go back to at least the 1890s, when the first ones were patented in the United States, and the idea has been made again in many forms since. This frame and its patterns are our own.',
+  'matchsticks': [
+    'Matches lie on the lines of a grid or as digits and signs. Each puzzle says how many to move (or take away) and what to make: so many squares, of any size, with every match part of a square; or a true sum, where a match can move within a digit, jump to another digit, or turn a minus into a plus. Drag a match to an empty place, or tap it and then tap the place.',
+    'The number of matches is fixed, so your time is the score, and any solve without a hint earns three stars. Moving the same match twice still counts as one match moved. When you have used them all and it isn’t right yet, undo or start over. A hint shows one match that moves and where it goes. Every puzzle was checked by a computer that tried every move: each needs exactly the matches it says, and has only one or a few answers.',
+    'Matchstick puzzles were a Victorian parlour pastime and turn up in puzzle books from the late 1800s on. A few of the squares puzzles here are old favourites: twelve matches making four small squares, seventeen making six, and twenty-four making a three-by-three grid.',
+  ],
+  'secret-box': [
+    'Drag the box to turn it and see every face. Drag a panel along its groove (or tap it, then tap an arrow) to slide it one step. A panel that something inside is holding just clicks and stays put. Some panels slide but lead nowhere and have to go back. When the lid is free it slides off, and the box opens.',
+    'One move is one panel sliding one step, the way these boxes are counted. Each box says the fewest moves that open it, found by a computer trying every position. Three stars means you matched it without a hint; a hint shows the next panel to slide and which way.',
+    'Puzzle boxes like this, himitsu-bako, have been made in the Hakone region of Japan since the late 1800s, many covered in yosegi, a marquetry of small pieces of different woods. Box makers name them by how many moves open them, from a few steps to dozens.',
   ],
 }

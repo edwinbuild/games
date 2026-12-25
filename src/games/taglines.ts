@@ -51,4 +51,6 @@ export const TAGLINES: Record<string, string> = {
   'chinese-rings': 'A thousand-year-old ring puzzle: one simple rule, and nine rings take 341 moves. Learn the pattern, level by level.',
   'four-cubes': 'Four painted wooden cubes in one stack: turn them until each side shows every colour once. 28 levels and a new stack every day.',
   'twin-rings': 'Two brass rings of glass marbles that cross at two points: turn them to sort the colours back. 27 levels and new rings every day.',
+  'matchsticks': 'Parlour matchstick puzzles: move a match or two to make squares, or put a wrong sum right. 32 levels and a new puzzle every day.',
+  'secret-box': 'A Japanese-style secret box: find the hidden order of sliding panels that lets the lid come off. 27 boxes and a new one every day.',
 }
