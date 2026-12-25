@@ -1,0 +1,66 @@
+/* Four Cubes: painted wooden cubes stacked on a wooden stand, with a flat strip of the four sides. */
+.fc-tray { --fc-s: clamp(44px, 15.5vw, 74px); display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 20px); width: min(100%, 520px); margin-inline: auto; box-sizing: border-box; background: linear-gradient(170deg, var(--pz-felt), color-mix(in srgb, var(--pz-felt) 70%, #000)); }
+.fc-stage { position: relative; flex: none; width: calc(var(--fc-s) * 2.3); height: calc(var(--fc-s) * (var(--fc-n) + 1.7)); }
+.fc-scene { position: absolute; inset: 0; display: grid; place-items: center; perspective: calc(var(--fc-s) * 10); pointer-events: none; }
+.fc-stack { position: relative; width: var(--fc-s); height: var(--fc-s); margin-top: calc(var(--fc-s) * -.35); transform-style: preserve-3d; transition: transform 520ms cubic-bezier(.3,.7,.3,1); }
+.fc-tray.is-won .fc-stack { transition-duration: 900ms; }
+.fc-slot, .fc-cube { position: absolute; inset: 0; transform-style: preserve-3d; }
+.fc-cube { transition: transform 280ms cubic-bezier(.3,.8,.3,1.05); }
+.fc-face { position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box; border-radius: 7px; backface-visibility: hidden; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .22), inset 0 3px 0 rgb(255 255 255 / .25); }
+.fc-p0 { transform: translateZ(calc(var(--fc-s) / 2)); }
+.fc-p1 { transform: rotateY(90deg) translateZ(calc(var(--fc-s) / 2)); }
+.fc-p2 { transform: rotateY(180deg) translateZ(calc(var(--fc-s) / 2)); }
+.fc-p3 { transform: rotateY(-90deg) translateZ(calc(var(--fc-s) / 2)); }
+.fc-p4 { transform: rotateX(90deg) translateZ(calc(var(--fc-s) / 2)); }
+.fc-p5 { transform: rotateX(-90deg) translateZ(calc(var(--fc-s) / 2)); }
+/* Paint: four colours, each with its own mark. */
+.fc-c0 { background: linear-gradient(150deg, #dd5a46, #b8321f); --fc-ink: #fff6e6; }
+.fc-c1 { background: linear-gradient(150deg, #4a86cc, #22599d); --fc-ink: #fff6e6; }
+.fc-c2 { background: linear-gradient(150deg, #f3cf4a, #d9a514); --fc-ink: #3b2a00; }
+.fc-c3 { background: linear-gradient(150deg, #48a86c, #22784a); --fc-ink: #fff6e6; }
+.fc-mark { width: 52%; height: 52%; fill: var(--fc-ink); filter: drop-shadow(0 1px 0 rgb(0 0 0 / .25)); }
+.fc-slot.is-sel .fc-face { box-shadow: inset 0 0 0 3px var(--pz-brass), inset 0 0 0 5px rgb(0 0 0 / .3); }
+.fc-slot.is-tip .fc-face { animation: fc-pulse 900ms ease-in-out infinite; }
+/* The stand: a wooden plinth with a letter on each side. */
+.fc-base { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; --fc-b: calc(var(--fc-s) * 1.5); --fc-t: calc(var(--fc-s) * .32); }
+.fc-plate { position: absolute; left: calc(var(--fc-b) / -2); top: calc(var(--fc-t) / -2); width: var(--fc-b); height: var(--fc-t); box-sizing: border-box; display: grid; place-items: center; background: linear-gradient(180deg, var(--pz-wood), var(--pz-wood-2)); border: 2px solid var(--pz-wood-edge); border-radius: 3px; color: var(--pz-on-wood); font: 800 calc(var(--fc-t) * .7)/1 var(--font-display); backface-visibility: hidden; }
+.fc-plate.fc-p0 { transform: translateZ(calc(var(--fc-b) / 2)); }
+.fc-plate.fc-p1 { transform: rotateY(90deg) translateZ(calc(var(--fc-b) / 2)); }
+.fc-plate.fc-p2 { transform: rotateY(180deg) translateZ(calc(var(--fc-b) / 2)); }
+.fc-plate.fc-p3 { transform: rotateY(-90deg) translateZ(calc(var(--fc-b) / 2)); }
+.fc-plate.fc-p4 { top: calc(var(--fc-b) / -2); height: var(--fc-b); transform: rotateX(90deg) translateZ(calc(var(--fc-t) / 2)); background: repeating-linear-gradient(100deg, rgb(255 255 255 / .06) 0 3px, transparent 3px 9px), linear-gradient(150deg, var(--pz-wood), var(--pz-wood-2)); }
+/* Where to touch: one band per cube over the drawing. */
+.fc-hits { position: absolute; left: 4%; right: 4%; top: calc(50% - var(--fc-s) * (var(--fc-n) / 2 + .45)); height: calc(var(--fc-s) * var(--fc-n)); display: grid; grid-template-rows: repeat(var(--fc-n), 1fr); }
+.fc-hit { border-radius: 10px; cursor: grab; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.fc-hit:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+/* The four sides, flat. */
+.fc-strip { display: grid; grid-template-columns: repeat(4, auto); gap: 5px; padding: 8px; border-radius: 10px; background: var(--pz-felt); box-shadow: inset 0 2px 6px rgb(0 0 0 / .35); align-self: center; }
+.fc-col { display: grid; gap: 4px; justify-items: center; align-content: start; padding: 2px 2px 4px; border-radius: 7px; }
+.fc-col.is-done { background: rgb(255 255 255 / .12); }
+.fc-head { display: flex; align-items: baseline; gap: 1px; color: var(--pz-ivory); font: 800 14px/1.2 var(--font-display); background: var(--pz-felt); }
+.fc-col.is-done .fc-head { background: none; }
+.fc-head b { width: 10px; font-size: 12px; color: var(--pz-ivory); }
+.fc-col.is-front .fc-head { text-decoration: underline 2px var(--pz-brass); text-underline-offset: 3px; }
+.fc-cell { display: grid; place-items: center; width: clamp(20px, 6vw, 26px); aspect-ratio: 1; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / .25); transition: background 200ms; }
+.fc-you { grid-column: 1 / -1; text-align: center; color: var(--pz-ivory); font-size: 11px; background: var(--pz-felt); }
+.fc-look { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-top: var(--space-2); }
+.fc-lookkey { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--pz-brass-2); background: var(--pz-brass); color: var(--pz-on-wood); font: 800 22px/1 var(--font-body); cursor: pointer; box-shadow: 0 3px 0 var(--drop); }
+.fc-lookkey:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--drop); }
+.fc-lookkey:focus-visible, .fc-key:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fc-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 420px); margin: var(--space-2) auto 0; }
+.fc-pad { grid-template-areas: "t t t" "l b r" "ll f lr"; }
+.fc-pad-title { grid-area: t; text-align: center; font-weight: 800; }
+.fc-key { min-height: 44px; padding: 6px 4px; border: 2px solid var(--edge); border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 14px/1.1 var(--font-body); cursor: pointer; box-shadow: 0 3px 0 var(--drop); }
+.fc-key span { font-size: 17px; }
+.fc-k-left { grid-area: l; } .fc-k-right { grid-area: r; } .fc-k-back { grid-area: b; } .fc-k-fwd { grid-area: f; } .fc-k-leanL { grid-area: ll; } .fc-k-leanR { grid-area: lr; }
+.fc-key:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--drop); }
+.fc-key.is-tip { background: color-mix(in srgb, var(--pz-brass) 30%, var(--surface)); outline: 3px solid var(--pz-brass-2); outline-offset: 1px; animation: fc-key 900ms ease-in-out infinite; }
+@keyframes fc-pulse { 50% { box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 7px var(--pz-brass); } }
+@keyframes fc-key { 50% { outline-width: 5px; outline-offset: 3px; } }
+@media (prefers-reduced-motion: reduce) { .fc-stack, .fc-cube, .fc-cell { transition: none; } .fc-slot.is-tip .fc-face, .fc-key.is-tip { animation: none; } .fc-key.is-tip { outline: 4px solid var(--pz-brass); } }
+@media (min-width: 1000px) {
+  .fc-play { display: grid; grid-template-columns: auto 250px; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--space-4); justify-content: center; }
+  .fc-tray { grid-row: 1 / -1; --fc-s: clamp(52px, calc((100dvh - 410px) / (var(--fc-n) + 1.7)), 86px); width: auto; padding-inline: 18px; }
+  .fc-look { grid-row: 2; grid-column: 2; }
+  .fc-pad { grid-row: 3; grid-column: 2; grid-template-columns: 1fr 1fr; grid-template-areas: "t t" "l r" "b f" "ll lr"; }
+}

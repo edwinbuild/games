@@ -524,6 +524,26 @@ export const GAMES: GameMeta[] = [
     sample: '21 moves',
     skill: 'puzzles',
   },
+  {
+    slug: 'four-cubes',
+    title: 'Four Cubes',
+    emoji: '🧊',
+    instructions: 'Turn the cubes until every side of the stack shows each colour once. Fewer turns is better.',
+    daily: true,
+    color: 'prism',
+    sample: '5 turns',
+    skill: 'puzzles',
+  },
+  {
+    slug: 'twin-rings',
+    title: 'Twin Rings',
+    emoji: '⭕',
+    instructions: 'Turn the two crossing rings to put every marble back on its colour. Fewer steps is better.',
+    daily: true,
+    color: 'opal',
+    sample: '9 steps',
+    skill: 'puzzles',
+  },
 ]
 
 /** Games with a card on the home page, in the sitemap and suggested as "play next". */
