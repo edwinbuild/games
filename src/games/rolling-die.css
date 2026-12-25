@@ -1,0 +1,61 @@
+/* Rolling Die: an ivory die that really tips over, on a wooden board of carved squares. */
+.rd-wrap { width: min(100%, 420px); margin-inline: auto; }
+@media (min-width: 1000px) {
+  .rd-play { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
+  .rd-wrap { width: min(520px, calc((100dvh - 450px) * var(--aspect))); min-width: 300px; margin-inline: 0; }
+  .rd-play .rd-next { margin: 0; }
+}
+.rd-tray { padding: clamp(8px, 2.6vw, 14px); }
+.rd-board { --gap: 3px; position: relative; display: grid; grid-template-columns: repeat(var(--w), 1fr); grid-template-rows: repeat(var(--h), 1fr); aspect-ratio: var(--w) / var(--h); gap: var(--gap); container-type: inline-size; perspective: 1100px; perspective-origin: 50% 135%; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 8px; outline: none; }
+.rd-board:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.rd-cell { position: relative; margin: 0; padding: 0; border: 0; border-radius: 7px; display: grid; place-items: center; cursor: pointer; font: inherit; color: var(--pz-on-wood);
+  background: repeating-linear-gradient(100deg, rgb(255 255 255 / .06) 0 3px, transparent 3px 9px), linear-gradient(150deg, var(--pz-wood), var(--pz-wood-2));
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), inset 0 -2px 0 rgb(0 0 0 / .15); }
+.rd-cell--wall { cursor: default; background: linear-gradient(160deg, var(--pz-tray-2), #1e1208); box-shadow: inset 0 3px 5px rgb(0 0 0 / .5); }
+.rd-cell--goal { background: radial-gradient(circle, color-mix(in srgb, var(--pz-brass) 55%, var(--pz-wood)) 0 58%, transparent 60%), linear-gradient(150deg, var(--pz-wood), var(--pz-wood-2)); }
+.rd-ring { display: grid; place-items: center; width: 62%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--pz-brass-2); font: 800 clamp(12px, 4cqw, 20px)/1 var(--font-display); color: var(--pz-on-wood); }
+.rd-cell.is-near::after { content: ''; position: absolute; inset: 3px; border-radius: 6px; border: 2px dashed color-mix(in srgb, var(--pz-on-wood) 45%, transparent); pointer-events: none; }
+.rd-cell.is-tip::after { border: 3px solid var(--pz-brass); animation: rd-pulse 900ms ease-in-out infinite; }
+.rd-cell:disabled { cursor: default; }
+/* Pips carved into a numbered square, and painted on the die. */
+.rd-pips { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 64%; aspect-ratio: 1; gap: 8%; }
+.rd-pips i { border-radius: 50%; }
+.rd-pips i.on { background: var(--pz-on-wood); box-shadow: inset 0 2px 2px rgb(0 0 0 / .5), 0 1px 0 rgb(255 255 255 / .35); opacity: .78; }
+.rd-die { --cell: calc((100cqw - (var(--w) - 1) * var(--gap)) / var(--w)); --c: calc(var(--cell) * .8); --half: calc(var(--c) / 2); --move: calc(var(--cell) - var(--c) + var(--gap)); position: absolute; width: var(--cell); height: var(--cell); display: grid; place-items: center; transform-style: preserve-3d; pointer-events: none; z-index: 2; }
+.rd-roll { width: var(--c); height: var(--c); position: relative; transform-style: preserve-3d; }
+.rd-cube { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(var(--half)); }
+.rd-face { position: absolute; inset: 0; box-sizing: border-box; padding: 14%; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 6%; border-radius: 18%; background: radial-gradient(circle at 30% 25%, #fffdf6, #efe6d2 70%, #ddd0b4); border: 1px solid #b9a888; backface-visibility: hidden; }
+.rd-face i { border-radius: 50%; }
+.rd-face i.on { background: radial-gradient(circle at 40% 35%, #4a3a2a, #1b120a); }
+.rd-face--top { transform: translateZ(var(--half)); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .6); }
+.rd-face--bottom { transform: rotateY(180deg) translateZ(var(--half)); }
+.rd-face--north { transform: rotateX(90deg) translateZ(var(--half)); filter: brightness(.86); }
+.rd-face--south { transform: rotateX(-90deg) translateZ(var(--half)); filter: brightness(.72); }
+.rd-face--east { transform: rotateY(90deg) translateZ(var(--half)); filter: brightness(.8); }
+.rd-face--west { transform: rotateY(-90deg) translateZ(var(--half)); filter: brightness(.9); }
+.rd-face--top i.on:only-of-type { background: #b3261e; }
+/* A roll: the die starts tipped back over the edge it rolled across, and tips forward into place. */
+.rd-roll--E { transform-origin: 0 50% 0; animation: rd-E 260ms cubic-bezier(.35,.1,.45,1) both; }
+.rd-roll--W { transform-origin: 100% 50% 0; animation: rd-W 260ms cubic-bezier(.35,.1,.45,1) both; }
+.rd-roll--N { transform-origin: 50% 100% 0; animation: rd-N 260ms cubic-bezier(.35,.1,.45,1) both; }
+.rd-roll--S { transform-origin: 50% 0 0; animation: rd-S 260ms cubic-bezier(.35,.1,.45,1) both; }
+@keyframes rd-E { from { transform: translateX(calc(var(--move) * -1)) rotateY(-90deg); } }
+@keyframes rd-W { from { transform: translateX(var(--move)) rotateY(90deg); } }
+@keyframes rd-N { from { transform: translateY(var(--move)) rotateX(-90deg); } }
+@keyframes rd-S { from { transform: translateY(calc(var(--move) * -1)) rotateX(90deg); } }
+.rd-roll.is-shake { animation: rd-shake 280ms; }
+.rd-board.is-won .rd-cube { animation: rd-hop 600ms 260ms ease-out; }
+@keyframes rd-shake { 25% { transform: translateX(-8%); } 75% { transform: translateX(8%); } }
+@keyframes rd-hop { 40% { transform: translateZ(calc(var(--half) * 1.9)) rotateZ(12deg); } }
+@keyframes rd-pulse { 50% { border-color: var(--pz-ivory); transform: scale(.94); } }
+/* What comes up next, rolling each way. */
+.rd-next { display: grid; grid-template: repeat(3, 36px) / repeat(3, 54px); justify-content: center; gap: 2px; margin: var(--space-3) auto 0; }
+.rd-next button { margin: 0; border: 2px solid var(--edge); border-radius: 10px; background: var(--surface); color: var(--ink); font: 700 16px/1 var(--font-body); cursor: pointer; box-shadow: 0 2px 0 var(--drop); }
+.rd-next button:disabled { opacity: .5; cursor: default; }
+.rd-next button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rd-next button.is-tip { border-color: var(--pz-brass-2); background: color-mix(in srgb, var(--pz-brass) 30%, var(--surface)); }
+.rd-next-N { grid-area: 1 / 2; } .rd-next-S { grid-area: 3 / 2; } .rd-next-W { grid-area: 2 / 1; } .rd-next-E { grid-area: 2 / 3; }
+.rd-next-top { grid-area: 2 / 2; display: grid; place-items: center; border-radius: 10px; background: #f6f0e2; color: #1b120a; font: 800 18px/1 var(--font-display); border: 1px solid #b9a888; }
+.rd-goal-mark { display: inline-block; width: 1em; height: 1em; vertical-align: -.15em; border-radius: 50%; border: 3px solid var(--pz-brass-2); box-sizing: border-box; }
+.rd-why { margin: var(--space-2) 0 0; min-height: 1.4em; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .rd-roll--E, .rd-roll--W, .rd-roll--N, .rd-roll--S, .rd-roll.is-shake, .rd-board.is-won .rd-cube, .rd-cell.is-tip::after { animation: none; } }

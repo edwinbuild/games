@@ -1,0 +1,36 @@
+/* Peg Solitaire: brass balls in a round wooden board (or a triangle), a groove round the edge. */
+.ps-wrap { width: min(100%, 400px); margin-inline: auto; }
+.ps-wrap.is-tri { width: min(100%, 420px); }
+@media (min-width: 1000px) { .ps-wrap { width: min(480px, calc(100dvh - 440px)); min-width: 300px; } .ps-wrap.is-tri { width: min(520px, calc((100dvh - 440px) * 1.15)); } }
+.ps-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ps-base { fill: url(#ps-wood); stroke: var(--pz-wood-edge); stroke-width: .06; filter: drop-shadow(0 .08px 0 rgb(0 0 0 / .3)); }
+.ps-base--tri { stroke-width: .22; stroke-linejoin: round; }
+.ps-grain { fill: none; stroke: rgb(255 255 255 / .07); stroke-width: .05; }
+.ps-groove { fill: none; stroke: color-mix(in srgb, var(--pz-wood-edge) 55%, transparent); stroke-width: .07; }
+.ps-hole { fill: #2a170a; stroke: rgb(255 255 255 / .22); stroke-width: .03; }
+.ps-ring { fill: none; stroke: var(--pz-brass-2); stroke-width: .07; stroke-dasharray: .12 .06; }
+.ps-peg { cursor: grab; transition: transform 200ms cubic-bezier(.3,.7,.3,1); outline: none; }
+.ps-peg.is-drag { transition: none; cursor: grabbing; }
+.ps-hit { fill: transparent; }
+.ps-shadow { fill: rgb(0 0 0 / .32); }
+.ps-ball { stroke: #5c3f08; stroke-width: .025; transition: transform 160ms; }
+.ps-peg.is-sel .ps-ball { transform: translateY(-.08px) scale(1.08); stroke: var(--pz-ivory); stroke-width: .06; }
+.ps-peg.is-drag .ps-ball { transform: scale(1.15); }
+.ps-peg:focus-visible .ps-hit { stroke: var(--focus); stroke-width: .06; }
+.ps-peg.is-tip .ps-ball { animation: ps-glow 900ms ease-in-out infinite; }
+.ps-peg.is-moved .ps-ball { animation: ps-hop 220ms ease-out; }
+.ps-gone { pointer-events: none; }
+.ps-gone circle { animation: ps-gone 320ms ease-in forwards; }
+.ps-target { cursor: pointer; outline: none; }
+.ps-target circle { fill: color-mix(in srgb, var(--pz-brass) 25%, transparent); stroke: var(--pz-brass); stroke-width: .06; stroke-dasharray: .14 .07; }
+.ps-target:focus-visible circle { stroke: var(--focus); stroke-dasharray: none; }
+.ps-target.is-tip circle { stroke: var(--pz-ivory); fill: color-mix(in srgb, var(--pz-brass) 50%, transparent); }
+.ps-tip-path { fill: none; stroke: var(--pz-ivory); stroke-width: .07; stroke-dasharray: .14 .1; stroke-linecap: round; opacity: .85; pointer-events: none; }
+.ps-svg.is-won .ps-peg.is-last .ps-ball { animation: ps-win 700ms ease-out; }
+.ps-msg { margin: var(--space-2) 0 0; min-height: 1.4em; font-weight: 700; }
+.ps-ring-mark { display: inline-block; width: .95em; height: .95em; vertical-align: -.12em; border-radius: 50%; border: 2px dashed var(--pz-brass-2); box-sizing: border-box; }
+@keyframes ps-glow { 50% { stroke: #fff; stroke-width: .1; } }
+@keyframes ps-hop { 40% { transform: scale(1.18); } }
+@keyframes ps-gone { to { opacity: 0; transform: scale(.3); } }
+@keyframes ps-win { 30% { transform: scale(1.3); } 60% { transform: scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .ps-peg, .ps-ball { transition: none; } .ps-peg.is-tip .ps-ball, .ps-peg.is-moved .ps-ball, .ps-gone, .ps-svg.is-won .ps-peg.is-last .ps-ball { animation: none; } .ps-gone { display: none; } }

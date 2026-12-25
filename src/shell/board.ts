@@ -17,6 +17,9 @@ export const BOARD_GAMES = new Set([
   'river-crossing',
   'water-jugs',
   'twelve-coins',
+  'pentomino-box',
+  'peg-solitaire',
+  'rolling-die',
 ])
 
 export type Rank = { rank: number | null; total: number; better_than: number | null }

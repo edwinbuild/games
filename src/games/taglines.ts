@@ -56,4 +56,7 @@ export const TAGLINES: Record<string, string> = {
   'river-crossing': 'The old river-crossing puzzles: wolf, goat and cabbage, explorers and bears, knights and squires, and a torch on a bridge at night. 26 levels and a new one every day.',
   'water-jugs': "The classic measuring puzzle: fill, empty and pour glass jugs until one holds exactly the amount asked. 28 levels, Tartaglia's eight-pint share, and a new one each day.",
   'twelve-coins': 'Find the fake coin with a balance scale in as few weighings as possible. The scale is fair but never lucky for you. 24 levels, the famous twelve coins, and a new set each day.',
+  'pentomino-box': 'The twelve pentominoes as wooden pieces: fill the box with no gaps, from a 5×3 starter to the classic 6×10, and a new box every day.',
+  'peg-solitaire': 'The old jumping-peg board game: clear the board to one last peg on the English cross, the French board and the triangle, with a new position every day.',
+  'rolling-die': 'Tip a die across a wooden board, landing only where the numbers allow, and reach the goal with a six on top. 32 boards and a new one every day.',
 }
