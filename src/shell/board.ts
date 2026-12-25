@@ -10,6 +10,9 @@ export const BOARD_GAMES = new Set([
   'untangle-lights', 'word-ladder', 'garden-path', 'rule-stack', 'tilt', 'sum-path', 'hidden-word', 'two-words', 'four-words', 'eight-words',
   'huarong-pass',
   'chinese-rings',
+  'pentomino-box',
+  'peg-solitaire',
+  'rolling-die',
 ])
 
 export type Rank = { rank: number | null; total: number; better_than: number | null }

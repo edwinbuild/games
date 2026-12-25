@@ -192,4 +192,19 @@ export const HOW_TO: Record<string, string[]> = {
     'That one rule makes a long chain: three rings take 5 moves, five take 21, nine take 341. Each level says the fewest moves; going back the way you came costs extra. Some levels ask you to put rings on, or to make a pattern, shown above the loop.',
     "Called the Baguenaudier in France and Cardano's rings in Italy, the puzzle is known in China as the Nine Linked Rings, and is said to be about a thousand years old. Its sequence of moves is the same one later used in computers as the Gray code.",
   ],
+  'pentomino-box': [
+    'Each piece is five squares joined edge to edge; there are twelve shapes, each marked with its letter. Drag a piece from the tray into the box, or tap it and then tap a square in the box. Tap a chosen piece again, or use Turn, to rotate it a quarter turn; Flip turns it over. Tap a piece in the box to take it back out.',
+    'Fill the box with no gaps and no overlaps: any way that fits counts. Your time is the score, so faster is better, and every level gives three stars unless you used a hint. A hint puts one piece where it fits in a way that can still be finished, or tells you which piece to take out if the box can no longer be completed.',
+    "Solomon Golomb named and studied pentominoes from 1953, and Martin Gardner's magazine column made them famous a few years later. The 6×10 box can be filled in 2,339 different ways (not counting turned or mirrored copies of a filling), the 3×20 box in only two.",
+  ],
+  'peg-solitaire': [
+    'Drag a peg over a neighbouring peg into the empty hole just beyond it, or tap the peg and then the hole. The peg you jumped over comes off the board. On the square boards pegs jump up, down, left or right; on the triangle they jump along its three directions. Finish with a single peg, in the marked hole when there is one.',
+    'A run of jumps by the same peg, one straight after another, counts as one move, the way the game has long been counted. Each level shows the fewest moves possible, found by a computer search, and three stars means matching it without a hint. A hint shows the next jump of a winning line from where you are, or tells you when there is no way left to one peg.',
+    'The game was played in France by the late 1600s: an engraving dated 1697 shows a princess playing it, and it spread across Europe from there. On the 33-hole English board the classic game, from a full board with the centre empty to one peg in the centre, can be done in 18 moves, and it has been proved that none is shorter.',
+  ],
+  'rolling-die': [
+    'Roll the die one square up, down, left or right: swipe, use the arrow keys, or tap a square next to it. It tips over as it rolls, so a new face comes up on top (opposite faces always add up to 7). It can land on a blank square, or on a numbered square only if that number is the face that comes up. Dark squares are walls.',
+    'Reach the brass goal square with 6 on top (or the face the board asks for). Every roll counts as one move, and each board shows the fewest rolls possible, found by a computer trying every square and every way the die can face. Three stars means matching it without a hint; a hint shows the next roll of a shortest way from where you are.',
+    'Puzzles about rolling a die or a cube across a grid of squares turned up in puzzle books and magazine columns during the 20th century. These boards are our own, made by computer and checked for the fewest rolls.',
+  ],
 }

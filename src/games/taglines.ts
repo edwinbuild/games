@@ -49,4 +49,7 @@ export const TAGLINES: Record<string, string> = {
   'quick-draw': 'Draw it, guess it. Two to eight friends take turns drawing a word against the clock.',
   'huarong-pass': 'The old Chinese sliding-block puzzle: free the big block through the gap. 40 levels, the famous 81-move classic, and a new tray every day.',
   'chinese-rings': 'A thousand-year-old ring puzzle: one simple rule, and nine rings take 341 moves. Learn the pattern, level by level.',
+  'pentomino-box': 'The twelve pentominoes as wooden pieces: fill the box with no gaps, from a 5×3 starter to the classic 6×10, and a new box every day.',
+  'peg-solitaire': 'The old jumping-peg board game: clear the board to one last peg on the English cross, the French board and the triangle, with a new position every day.',
+  'rolling-die': 'Tip a die across a wooden board, landing only where the numbers allow, and reach the goal with a six on top. 32 boards and a new one every day.',
 }
