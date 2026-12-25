@@ -537,6 +537,7 @@ export const GAMES: GameMeta[] = [
     color: 'prism',
     sample: '5 turns',
     skill: 'puzzles',
+    classic: true,
   },
   {
     slug: 'twin-rings',
@@ -547,6 +548,7 @@ export const GAMES: GameMeta[] = [
     color: 'opal',
     sample: '9 steps',
     skill: 'puzzles',
+    classic: true,
   },
 ]
 
