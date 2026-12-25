@@ -42,7 +42,7 @@ module.exports = async ({ page, B, browser }) => {
 
   // A category page opens on its kind, with its own heading.
   await page.goto(B + '/c/puzzles/')
-  await page.getByRole('heading', { name: 'Puzzles' }).waitFor()
+  await page.getByRole('heading', { name: 'Puzzles', exact: true, level: 1 }).waitFor()
   const kinds = await page.locator('.home-main .qg-card').evaluateAll((cs) => cs.map((c) => c.getAttribute('href')))
   if (kinds.length < 5 || !kinds.includes('/flip-grid/') || kinds.includes('/blind-timer/')) throw new Error('puzzles page lists ' + kinds)
   await page.evaluate(() => localStorage.clear())

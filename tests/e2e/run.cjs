@@ -9,7 +9,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const root = path.resolve(__dirname, '../..')
-const PORT = 4179
+const PORT = Number(process.env.E2E_PORT) || 4179 // E2E_PORT lets several copies run at once
 const B = `http://localhost:${PORT}`
 const WIDTHS = [360, 412, 820, 1440, 1920]
 const only = process.argv.slice(2)
